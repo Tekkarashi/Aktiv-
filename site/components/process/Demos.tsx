@@ -7,10 +7,9 @@ import { CursorGlyph } from "@/components/process/Marks";
 import { AktivProvider } from "@/lib/store";
 import { getMarket } from "@/lib/markets";
 import { Feature } from "@/components/aktiv/Feature";
-import { MarketCard, SideButtons } from "@/components/aktiv/MarketCard";
+import { SideButtons } from "@/components/aktiv/MarketCard";
 import { Chapter } from "@/components/process/Premium";
 import { bid, quote } from "@/lib/markets";
-import { Ticket } from "@/components/aktiv/Ticket";
 import { Crowd, type CrowdPhase } from "@/components/aktiv/Crowd";
 import { Wordmark } from "@/components/aktiv/Chrome";
 import { Naira, Pct } from "@/components/aktiv/Num";
@@ -158,9 +157,9 @@ export function NumberDemo() {
   const [v, setV] = useState(63);
   return (
     <ProductFrame className="p-6">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="flex items-end gap-2.5">
-          <Pct value={v} className="score text-[120px]" />
+          <Pct value={v} className="score text-[88px] sm:text-[120px]" />
           <span className="pb-3 text-[14px] leading-tight">chance<br />of yes</span>
         </div>
         <div className="flex gap-2 pb-3">
@@ -189,16 +188,6 @@ export function LinesDemo() {
           );
         })}
       </div>
-    </AktivProvider>
-  );
-}
-
-export function TicketDemo() {
-  return (
-    <AktivProvider>
-      <ProductFrame className="p-2 sm:p-3">
-        <Ticket m={getMarket("inflation-15")!} price={8} />
-      </ProductFrame>
     </AktivProvider>
   );
 }

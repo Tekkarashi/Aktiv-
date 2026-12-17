@@ -179,7 +179,7 @@ function TakesCount({ id }: { id: string }) {
   const n = (TAKE_COUNTS[id] ?? 0) + takes.filter((x) => x.marketId === id).length;
   if (!n) return null;
   return (
-    <Link href={`/app/m/${id}#takes`} className="inline-flex items-center gap-1 hover:text-chalk" aria-label={t("{n} takes", { n })}>
+    <Link href={`/app/m/${id}#takes`} className="inline-flex min-h-6 min-w-6 items-center gap-1 hover:text-chalk" aria-label={t("{n} takes", { n })}>
       <ChatCircle size={14} weight="bold" aria-hidden /> {n}
     </Link>
   );

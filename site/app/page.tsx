@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Underline, Circle, Cursor, Label, Reveal } from "@/components/process/Marks";
+import { Underline, Label, Reveal } from "@/components/process/Marks";
 import { HeroCard, NumberDemo, LinesDemo, CrowdDemo, ProductFrame, CallsChapter } from "@/components/process/Demos";
 import { Heading, Slope, SmoothScroll } from "@/components/process/Premium";
 import { decisions, findings, keyCalls, lighthouse } from "@/lib/process";
@@ -59,7 +59,7 @@ export default function Process() {
               {rise("before the headline.", 9)}
             </h1>
             <p className="late mt-7 max-w-[620px] text-pretty text-[18px] leading-relaxed text-qarar/80">
-              Designed in a day, and built by directing my AI agents. This page is the process behind it: the research, an audit of Signal by
+              Designed in two days, and built by directing my AI agents. This page is the process behind it: the research, an audit of Signal by
               Busha, three directions, the design system, and every decision with its reason. The product is live, so
               try it as you read.
             </p>
@@ -192,7 +192,7 @@ export default function Process() {
           ].map(([f, title, body]) => ({ src: `/process/refs/${f}.jpg`, w: dims[f][0], h: dims[f][1], title, body }))} />
           <Reveal>
             <div className="mt-10 grid gap-4 rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10 sm:grid-cols-3">
-              <div><Label className="text-uns-deep">What I took from Busha</Label><p className="mt-2 text-[15px] leading-relaxed">busha.io is built on GSAP, Lenis and Lottie. Motion is part of the brand, so a static prototype would miss the bar.</p></div>
+              <div><Label className="text-uns-deep">Outcome first</Label><p className="mt-2 text-[15px] leading-relaxed">Design write-ups on prediction markets agree: lead with the event, then the chance, then your stake. The order book can wait.</p></div>
               <div><Label className="text-uns-deep">From Signal&apos;s own guide</Label><p className="mt-2 text-[15px] leading-relaxed">&ldquo;Read the rules first.&rdquo; A ₦500 minimum deposit. Markets framed as news that arrives early, not betting.</p></div>
               <div><Label className="text-uns-deep">The opening</Label><p className="mt-2 text-[15px] leading-relaxed">Robinhood shows the odds as a score. In Lagos, the loudest scoreboard is a yellow danfo bus.</p></div>
             </div>
@@ -205,7 +205,7 @@ export default function Process() {
           <div className={S}>
             <Heading tone="dark" text="Signal works. Here's where it costs people money or clarity, and what Aktiv! does about each." />
             <AuditPinned findings={findings} />
-            <p className="mt-4 text-[13px] text-safaa/70">H can cost someone money or trust. M slows people down or confuses them. Checked on 16 Dec 2026 and again on 17 Dec, logged out, on a phone-sized screen; the second check corrected finding 7. Lighthouse 12, single lab runs.</p>
+            <p className="mt-4 text-[13px] text-safaa/70">H can cost someone money or trust. M slows people down or confuses them. Checked on 16 Dec 2026 and again on 17 Dec, logged out, on a phone-sized screen; the second check corrected finding 7. Lighthouse 12, median of five runs.</p>
             <Reveal>
               <p className="mx-auto mt-10 max-w-[760px] text-center text-[16px] leading-relaxed text-safaa/85">
                 What Signal does well, and Aktiv! keeps: rules that name the exact data source, login with the Busha
@@ -244,7 +244,7 @@ export default function Process() {
             </Reveal>
             <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["A font that draws the naira", "I had 42 money sites read for their fonts and 1,081 families tested for the ₦ sign; only 272 draw one. The best money brands own a grotesk in more than one width, so Aktiv! uses TikTok Sans: condensed for scores, normal for reading."],
+                ["A font that draws the naira", "My agents read 42 money sites for their fonts and tested 1,081 families for the ₦ sign; only 272 draw one. The best money brands own a grotesk in more than one width, so Aktiv! uses TikTok Sans: condensed for scores, normal for reading."],
                 ["Yes and No are equals", "A yellow Yes is a nudge, and a market must never nudge. Both sides share one neutral style everywhere, and your pick lights white either way."],
                 ["Every market gets a face", "After twenty Dribbble shots and searches on Cosmos and Awwwards, the pattern was clear: a picture for every market. Aktiv! leads with a photo of the thing in question, plus a flag, a logo or both clubs' colours."],
                 ["A front page, not a dashboard", "Discover opens on three stories that turn like a front page. Photos carry from the card into the market page, and phones get a tab bar."],
@@ -273,7 +273,7 @@ export default function Process() {
           <Slope className="bg-safaa" />
           <div className={S}>
             <Heading text="Night Danfo: a black board, one yellow light, and the line." />
-            <div className="mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {[
                 ["Night", "#0A0A09", "The page.", "bg-night"],
                 ["Card", "#141412", "Every surface.", "bg-card"],
@@ -294,12 +294,12 @@ export default function Process() {
                 </Reveal>
               ))}
             </div>
-            <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+            <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
               <Reveal>
                 <ProductFrame className="h-full p-6">
-                  <div className="flex items-end gap-6">
-                    <span className="score text-[96px]">63<span className="text-[.46em]">%</span></span>
-                    <span className="pb-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">Will Arsenal beat United?</span>
+                  <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
+                    <span className="score text-[76px] sm:text-[96px]">63<span className="text-[.46em]">%</span></span>
+                    <span className="pb-3 text-[24px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]">Will Arsenal beat United?</span>
                   </div>
                   <p className="mute mt-4 text-[14px]">
                     <b className="text-chalk">TikTok Sans</b>, by Grilli Type with Contrast Foundry, open licence. One family, two jobs: its width axis squeezes to 76% for scores and opens to normal for reading. Tabular figures, a real ₦, weights 300 to 900.
@@ -384,7 +384,7 @@ export default function Process() {
               table shows the medians (Aktiv! speed ranged {a.perfRange}, Signal {sg.perfRange}). Both servers answered in about 140 ms.
               What this doesn&apos;t settle: Signal is a live business. Its home page loads {sg.thirdParty} of marketing and analytics tools
               (Google Tag Manager, MoEngage, Clarity, Snapchat, X and YouTube), and they account for about {sg.thirdPartyBlocking} of its blocking
-              time. Aktiv! has none. Its images, {sg.images} against {a.images}, are a front-end choice. Accessibility is the fairest row: it comes
+              time. Aktiv! has none. Image weight is a front-end choice: {sg.images} of images on Signal against {a.images} on Aktiv!. Accessibility is the fairest row: it comes
               from design decisions, and axe also finds nothing on seven Aktiv! pages. So this shows what the design and front end allow, not a
               like-for-like race.
             </p>

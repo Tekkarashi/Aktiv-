@@ -3,6 +3,7 @@
 import type { Finding } from "@/lib/process";
 
 import Image from "next/image";
+import { getMarket } from "@/lib/markets";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaretDown } from "@phosphor-icons/react";
@@ -441,10 +442,11 @@ export function ScrollAway({ children, className = "" }: { children: React.React
 const CHIPS = [
   // placed around the wide hero stage where the feature has only photo: above the top-right edge,
   // off the right edge, and off the bottom-left corner. The question and score sit left, so nothing lands on them.
-  { img: "/img/m/arsenal-mufc-sq.jpg", pct: 58, q: "Arsenal beat United", pos: "-top-7 right-[22%]", z: 50, d: 0 },
-  { img: "/img/m/btc-120k-sq.jpg", pct: 41, q: "BTC above $120K", pos: "-right-5 top-[46%] xl:-right-14", z: 180, d: 1.2 },
-  { img: "/img/m/detty-december-sq.jpg", pct: 77, q: "3 sold-out shows", pos: "-bottom-8 -left-5 xl:-left-12", z: 80, d: 2.1 },
-];
+  // None of these is in the demo's carousel, so a chip never shows a different chance from the live card beside it.
+  { id: "grammy-ng", q: "A Nigerian Grammy", pos: "-top-7 right-[22%]", z: 50, d: 0 },
+  { id: "petrol-1100", q: "Petrol over ₦1,100", pos: "-right-5 top-[46%] xl:-right-14", z: 180, d: 1.2 },
+  { id: "detty-december", q: "3 sold-out shows", pos: "-bottom-8 -left-5 xl:-left-12", z: 80, d: 2.1 },
+].map((c) => ({ ...c, img: `/img/m/${c.id}-sq.jpg`, pct: getMarket(c.id)!.yes }));
 
 export function FloatChips() {
   const rich = useRich();
@@ -535,7 +537,7 @@ export function PhotoRing({ photos }: { photos: { src: string; label: string }[]
   return (
     <div ref={ref} className="relative mt-12 overflow-hidden rounded-3xl bg-qarar pb-8 pt-16 [perspective:2200px] sm:pt-20">
       <div className="pointer-events-none absolute inset-x-0 top-6 text-center font-cabinet text-[13px] font-semibold uppercase tracking-[0.17em] text-safaa/50 sm:top-8">Every market, its own face</div>
-      <div className="flex items-center justify-center" style={{ height: H * 2.1 }}>
+      <div className="flex items-center justify-center" style={{ height: H * 2.5 }}>
       <motion.div className="relative [transform-style:preserve-3d]" style={{ width: W, height: H, rotateX: -10, rotateY }}>
         {photos.map((ph, i) => (
           <div key={ph.src} className="absolute inset-0 overflow-hidden rounded-xl shadow-[0_20px_40px_-10px_rgb(0_0_0/.6)] ring-1 ring-white/10 [backface-visibility:hidden]"
@@ -546,7 +548,7 @@ export function PhotoRing({ photos }: { photos: { src: string; label: string }[]
         ))}
       </motion.div>
       </div>
-      <p className="relative z-10 mx-auto max-w-[520px] px-6 text-center text-[14px] text-safaa/70">
+      <p className="relative z-10 mx-auto mt-6 max-w-[520px] px-6 text-center text-[14px] text-safaa/70">
         Twelve photos, most of them Lagos, under one grade. Scroll to turn the ring.
       </p>
     </div>

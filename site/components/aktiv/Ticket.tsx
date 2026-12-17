@@ -66,7 +66,7 @@ export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }:
             <span className="mute block text-[12px]">{t("Your answer")}</span>
             <span className="block truncate text-[15px] font-semibold">{outcome.label}</span>
           </span>
-          <a href="#answers" className="mute shrink-0 text-[13px] font-medium underline-offset-4 hover:text-chalk hover:underline">{t("Change")}</a>
+          <a href="#answers" className="mute inline-flex min-h-6 shrink-0 items-center text-[13px] font-medium underline-offset-4 hover:text-chalk hover:underline">{t("Change")}</a>
         </div>
       )}
 

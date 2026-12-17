@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   title: "Aktiv! · A prediction market, and how it was made",
   description:
     "Aktiv! is a prediction market for Nigeria, designed and built by Abdul Rasheed Brimah (Tekkarashi) as a design engineer take-home for Busha. The process, the decisions and the live product.",
+  openGraph: {
+    type: "website",
+    title: "Aktiv! · A prediction market, and how it was made",
+    description: "A design engineer take-home for Busha: the research, an audit of Signal, three directions, every decision, and the live product.",
+    images: [{ url: "/og/case.jpg", width: 1200, height: 630, alt: "Aktiv! is a prediction market for people who call it before the headline." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/case.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#0A0A09" };

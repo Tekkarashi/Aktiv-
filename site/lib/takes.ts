@@ -200,7 +200,5 @@ export function seedTakes(marketId: string, now: number): Take[] {
   });
 }
 
-export const seededMarkets = () => Object.keys(S);
-
 /** How many seed takes each market has, for the count on its card. */
 export const TAKE_COUNTS: Record<string, number> = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v.length]));

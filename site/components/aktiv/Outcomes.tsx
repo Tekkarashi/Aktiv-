@@ -114,7 +114,7 @@ export function OutcomeRows({ m, prices, max = 3, onPick }: { m: Market; prices:
       <div className="mt-2.5 flex items-center justify-between gap-3 text-[12.5px]">
         <span className="mute">{t("{n} answers. Each pays ₦100 if it happens.", { n: rows.length })}</span>
         {rows.length > max && (
-          <Link href={`/app/m/${m.id}#answers`} className="shrink-0 font-semibold underline-offset-4 hover:underline">{t("+{n} more", { n: rows.length - max })}</Link>
+          <Link href={`/app/m/${m.id}#answers`} className="inline-flex min-h-6 shrink-0 items-center font-semibold underline-offset-4 hover:underline">{t("+{n} more", { n: rows.length - max })}</Link>
         )}
       </div>
     </div>

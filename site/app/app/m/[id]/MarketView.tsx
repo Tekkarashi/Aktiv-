@@ -32,7 +32,7 @@ export function MarketView({ id }: { id: string }) {
       setSide(s);
       if (window.matchMedia("(max-width: 1023px)").matches) setSheet(true);
     }
-  }, []);
+  }, [m]); // once per market: the link's ?o= and ?side= open the ticket where the reader left off
   const { prices, deltas } = useAktiv();
   const { lang, t } = useLang();
   const outcome = m.outcomes?.find((x) => x.id === sel);

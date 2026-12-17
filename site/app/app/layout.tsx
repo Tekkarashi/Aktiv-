@@ -7,6 +7,13 @@ import { SmoothScroll } from "@/lib/smooth";
 export const metadata: Metadata = {
   title: "Aktiv! · Call it before the headline",
   description: "A prediction market for Nigeria. Every share pays ₦100 if you're right. Design prototype, demo data.",
+  openGraph: {
+    type: "website",
+    title: "Aktiv! · Call it before the headline",
+    description: "Yes-or-no questions about Nigeria. Every share pays ₦100 if you're right. Design prototype, demo data.",
+    images: [{ url: "/og/app.jpg", width: 1200, height: 630, alt: "Aktiv! markets: the featured market, its chance and the markets closing soon." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/app.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#0A0A09", colorScheme: "dark" };

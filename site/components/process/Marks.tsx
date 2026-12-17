@@ -29,15 +29,6 @@ export function Circle({ className = "" }: { className?: string }) {
   );
 }
 
-export function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 220 120" className={className} fill="none" aria-hidden>
-      <motion.path d="M12 20 C 40 90, 120 96, 186 66" stroke="var(--color-uns)" strokeWidth="2.5" strokeLinecap="round" {...draw} />
-      <motion.path d="M170 50 L 188 66 L 166 76" stroke="var(--color-uns)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...draw} transition={{ ...draw.transition, delay: 0.5 }} />
-    </svg>
-  );
-}
-
 /** The Figma-style multiplayer cursor with a name tag: annotations read like comments on a canvas. */
 export function Cursor({ name = "Abdul", note, className = "" }: { name?: string; note?: string; className?: string }) {
   return (

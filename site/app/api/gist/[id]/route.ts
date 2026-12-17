@@ -29,7 +29,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       const at = it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? "";
       // Google appends " - Outlet" to every title; the outlet is shown on its own.
       const clean = source && title.endsWith(` - ${source}`) ? title.slice(0, -(source.length + 3)) : title;
-      return { title: clean.trim(), source, at: new Date(at).toISOString() } satisfies Headline;
+      // The page never shows a long dash, even inside someone else's headline.
+      return { title: clean.replace(/\s*[\u2013\u2014]\s*/g, " - ").trim(), source, at: new Date(at).toISOString() } satisfies Headline;
     });
     const seen = new Set<string>();
     const headlines = items
