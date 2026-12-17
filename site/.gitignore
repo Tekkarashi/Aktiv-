@@ -43,3 +43,9 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# agent tooling (AGENTS.md is rewritten by next dev)
+AGENTS.md
+skills-lock.json
+/.claude/
+/.agents/

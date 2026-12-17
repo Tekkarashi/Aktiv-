@@ -53,7 +53,7 @@ These are Abdul's calls, in order. The agent proposes options and Abdul decides.
 | 27 | 16 Dec | Swap generic stock for Lagos photos: a tomato stall for inflation, the Lekki-Ikoyi bridge at night for fintech, Lagos traffic full of Danfos for sign-in, a December party, a Nigerian performer. Skip the #EndSARS protest photos that come up under "Nigeria", which would be wrong on a betting app. | My call | Recognisable places make each market a local story. |
 | 28 | 16 Dec | One grade for every photo (`process/photos/build_photos.py`): blacks settle into the page colour, colour pulled back 12%, warm highlights, shared grain. It runs at build time. | My call | Twelve photographers read as one shoot, and nothing out-shouts the yellow. Zero runtime cost. |
 | 29 | 16 Dec | The market page: score and line move onto the photo; the stats become an icon row on the chart; settlement becomes three steps; the share is drawn (₦100 split between Yes and No, plus the ₦2 spread); latest calls (demo activity) slide in as the price moves. | My call | It tells the story in order: what's asked, what people think, what's happening, how it ends, what you're buying. |
-| 30 | 16 Dec | Case study cleaned of AI tells: no numbered eyebrows, no dash bullets or dot separators, no "Step 1–6", and round three no longer copies round two's layout. | My call | See `process/audit-ai-tells.md`. |
+| 30 | 16 Dec | Case study cleaned of AI tells: no numbered eyebrows, no dash bullets or dot separators, no "Step 1–6", and round three no longer copies round two's layout. | My call | Each pattern was checked across the product and the case study, then fixed. |
 
 ### Round 3, third pass
 

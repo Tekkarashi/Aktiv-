@@ -1,6 +1,6 @@
 # Case study motion: references and plan (for Abdul's sign-off)
 
-Abdul, 16 Dec: make the case study's motion "very peak". He'll post it on socials, so it has to impress people who scroll fast.
+Abdul, 16 Dec: make the case study's motion "very peak".
 Today the page has one move: sections fade up as they enter, and the scribbles draw once. That's competent, and it's what every template does.
 
 ## References (opened in the browser pane)
