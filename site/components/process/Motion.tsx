@@ -45,8 +45,8 @@ export function CaseNav({ links }: { links: [string, string][] }) {
   }, [links]);
 
   return (
-    <header className="sticky top-0 z-40 bg-safaa/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <header className="sticky top-3 z-40 px-3 sm:top-4 sm:px-5">
+      <div className="glass-light relative mx-auto flex max-w-[1160px] items-center justify-between gap-4 overflow-hidden rounded-full py-1.5 pl-1.5 pr-1.5">
         <span className="inline-flex items-center gap-2 rounded-full bg-qarar px-3.5 py-2 text-[13px] font-semibold text-safaa">
           <span className="h-2 w-2 rounded-full bg-uns" /> Tekkarashi
         </span>
@@ -67,8 +67,8 @@ export function CaseNav({ links }: { links: [string, string][] }) {
             <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-px group-hover:translate-x-0.5">↗</span>
           </Link>
         </Magnetic>
+        <motion.div aria-hidden style={{ scaleX }} className="absolute inset-x-8 bottom-0 h-[2px] origin-left rounded-full bg-uns" />
       </div>
-      <motion.div aria-hidden style={{ scaleX }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-uns" />
     </header>
   );
 }

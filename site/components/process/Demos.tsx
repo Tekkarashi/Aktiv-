@@ -7,11 +7,13 @@ import { CursorGlyph } from "@/components/process/Marks";
 import { AktivProvider } from "@/lib/store";
 import { getMarket } from "@/lib/markets";
 import { Feature } from "@/components/aktiv/Feature";
-import { MarketCard } from "@/components/aktiv/MarketCard";
+import { MarketCard, SideButtons } from "@/components/aktiv/MarketCard";
+import { Chapter } from "@/components/process/Premium";
+import { bid, quote } from "@/lib/markets";
 import { Ticket } from "@/components/aktiv/Ticket";
 import { Crowd, type CrowdPhase } from "@/components/aktiv/Crowd";
 import { Wordmark } from "@/components/aktiv/Chrome";
-import { Pct } from "@/components/aktiv/Num";
+import { Naira, Pct } from "@/components/aktiv/Num";
 import { Line } from "@/components/aktiv/Line";
 
 /** Aktiv! inside the Tekkarashi page: a Night Danfo window onto the product. */
@@ -38,21 +40,20 @@ export function HeroCard() {
 }
 
 /**
- * The hero plays itself while it's on screen, like a person using it: Abdul's cursor drifts over on a
- * spring, hovers "No", presses it (a ripple, the button gives), and the ticket rises as a sheet with No
- * lit white while the feature sinks back. Then the sheet drops, the cursor drifts home and idles.
- * Touch the demo and the script stops for good, so it never fights the reader.
+ * The hero plays itself while it's on screen, like a person using it, and the cursor narrates what the
+ * design is doing at each step. It drifts to a side, presses it for real (the card's own quick payout
+ * opens, the same one people use), points at the payout, raises the amount so the payout rolls, then
+ * closes it and fades away. Sides alternate each round. The cursor is only on screen while it's working.
+ * Touch the demo and the script stops for good, so it never fights the reader. Focus is handed back after
+ * each scripted press, so a keyboard reader is never pulled into the demo.
  */
 function HeroDemo() {
   const box = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
   const inView = useInView(box, { amount: 0.5 });
   const reduce = useReducedMotion();
-  const { prices } = useAktiv();
-  const [open, setOpen] = useState(false);
-  const [marketId, setMarketId] = useState("naira-1450");
   const [ripple, setRipple] = useState(0);
-  const [note, setNote] = useState<string | undefined>("This is live. Watch.");
+  const [note, setNote] = useState<string | undefined>(undefined);
+  const [show, setShow] = useState(false);
   const stopped = useRef(false);
   // Targets, smoothed by springs: x and y settle at different rates, so the path arcs like a hand.
   const tx = useMotionValue(0), ty = useMotionValue(0);
@@ -62,73 +63,84 @@ function HeroDemo() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const home = () => { tx.set(el.clientWidth - 170); ty.set(el.clientHeight - 70); };
+    const home = () => { tx.set(el.clientWidth - 190); ty.set(el.clientHeight - 90); };
     home();
     x.jump(tx.get()); y.jump(ty.get());
     if (!inView || reduce || stopped.current) return;
     let alive = true;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    const go = (t: HTMLElement, fx = 0.5, fy = 0.55) => {
+    const ok = () => alive && !stopped.current;
+    const go = (t: Element, fx = 0.5, fy = 0.55) => {
       const r = t.getBoundingClientRect(), b = el.getBoundingClientRect();
       tx.set(r.left - b.left + r.width * fx); ty.set(r.top - b.top + r.height * fy);
     };
+    // A scripted press that leaves the reader's focus where it was.
+    const press = async (t: HTMLElement) => {
+      const prev = document.activeElement as HTMLElement | null;
+      t.dataset.demo = "hover"; await wait(380);
+      t.dataset.demo = "press"; setRipple((r) => r + 1); await wait(170);
+      delete t.dataset.demo;
+      t.click();
+      await wait(30);
+      if (el.contains(document.activeElement)) {
+        if (prev && prev !== document.body && !el.contains(prev)) prev.focus({ preventScroll: true });
+        else (document.activeElement as HTMLElement).blur();
+      }
+    };
+    const find = (root: ParentNode, sel: string, text: string) =>
+      [...root.querySelectorAll<HTMLElement>(sel)].find((b) => b.textContent?.trim().startsWith(text) && b.offsetParent);
     (async () => {
-      await wait(1600);
-      while (alive && !stopped.current) {
-        const no = el.querySelector<HTMLAnchorElement>('a[href*="side=no"]');
-        if (!no) return;
-        setMarketId(no.getAttribute("href")!.split("/app/m/")[1].split("?")[0]);
+      await wait(1800);
+      let side: "Yes" | "No" = "No";
+      while (ok()) {
+        const btn = find(el, "button", side);
+        if (!btn || !btn.textContent?.includes("₦")) { await wait(1500); continue; }
+        setShow(true);
+        setNote("Yes and No wear the same colour, so nothing nudges you.");
+        go(btn, 0.6, 0.6);
+        await wait(2500); if (!ok()) return;
+        // the front page may have turned while the cursor travelled: re-aim at the side on screen now
+        const now = find(el, "button", side);
+        if (!now) continue;
+        if (now !== btn) { go(now, 0.6, 0.6); await wait(800); if (!ok()) return; }
         setNote(undefined);
-        go(no, 0.6, 0.6);
-        await wait(1100);
-        if (!alive || stopped.current) return;
-        no.dataset.demo = "hover";
-        await wait(450);
-        no.dataset.demo = "press"; setRipple((r) => r + 1);
-        await wait(180);
-        delete no.dataset.demo;
-        setOpen(true);
-        await wait(650);
-        const lit = sheetRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]');
-        if (lit) go(lit, 0.75, 0.7);
-        setNote("No, lit white. Yes gets the same.");
-        await wait(4200);
-        if (!alive || stopped.current) return;
-        setOpen(false); setNote(undefined);
+        await press(now);
+        await wait(700); if (!ok()) return;
+        const panel = el.querySelector<HTMLElement>("[data-quick]");
+        if (!panel) { setShow(false); home(); await wait(3000); continue; }
+        const payout = [...panel.querySelectorAll<HTMLElement>("div")].find((d) => d.firstElementChild?.textContent === "If you're right");
+        if (payout) go(payout, 0.55, 0.75);
+        setNote(`${side} opens right here, with the payout shown before you pay.`);
+        await wait(3000); if (!ok()) return;
+        const more = find(panel, "button", "₦5,000");
+        if (more) {
+          go(more, 0.5, 0.6); setNote(undefined);
+          await wait(1100); if (!ok()) return;
+          await press(more);
+          if (payout) go(payout, 0.55, 0.75);
+          setNote("Change the amount and the payout rolls to match.");
+          await wait(2800); if (!ok()) return;
+        }
+        const close = panel.querySelector<HTMLElement>('button[aria-label="Close"]');
+        setNote(undefined);
+        if (close) { go(close, 0.5, 0.5); await wait(1000); if (!ok()) return; await press(close); }
+        setShow(false);
         home();
-        await wait(900);
-        setNote("This is live. Watch.");
-        await wait(6500);
+        side = side === "No" ? "Yes" : "No";
+        await wait(5500);
       }
     })();
     return () => { alive = false; };
   }, [inView, reduce, tx, ty, x, y]);
 
-  const m = getMarket(marketId)!;
   return (
     <ProductFrame label="Live demo, prices move">
-      <div ref={box} className="relative overflow-hidden p-3 [perspective:1400px] sm:p-4"
-        onPointerDown={() => { stopped.current = true; setNote(undefined); setOpen(false); }}>
-        {/* the feature sinks back while the sheet is up */}
-        <motion.div animate={open ? { scale: 0.93, rotateX: 6, opacity: 0.45, filter: "blur(2px)" } : { scale: 1, rotateX: 0, opacity: 1, filter: "blur(0px)" }}
-          transition={{ type: "spring", duration: 0.7, bounce: 0.1 }} style={{ transformOrigin: "50% 0%" }}>
-          <Feature ids={["naira-1450", "arsenal-mufc", "btc-120k"]} />
-        </motion.div>
-        {/* on the wide stage the sheet rises centred at phone-sheet width, as it does in the product */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-0 top-[8%] flex justify-center sm:inset-x-4">
-          <AnimatePresence>
-            {open && (
-              <motion.div ref={sheetRef} key="sheet" className="pointer-events-auto h-full w-full max-w-[560px] overflow-hidden rounded-t-[28px] bg-card px-5 pt-3 shadow-[0_-30px_80px_rgb(0_0_0/.6)] ring-1 ring-white/10"
-                initial={{ y: "105%" }} animate={{ y: 0 }} exit={{ y: "105%", transition: { duration: 0.35, ease: [0.32, 0.72, 0, 1] } }}
-                transition={{ type: "spring", duration: 0.65, bounce: 0.16 }}>
-                <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-white/20" aria-hidden />
-                <div className="[zoom:0.82]"><Ticket m={m} price={prices[m.id]} initialSide="no" bare /></div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+      <div ref={box} className="relative overflow-hidden p-3 sm:p-4"
+        onPointerDown={() => { stopped.current = true; setNote(undefined); setShow(false); }}>
+        <Feature ids={["naira-1450", "arsenal-mufc", "btc-120k"]} />
         {!reduce && (
-          <motion.div className="pointer-events-none absolute left-0 top-0 z-30" style={{ x, y }}>
+          <motion.div className="pointer-events-none absolute left-0 top-0 z-30" style={{ x, y }}
+            initial={{ opacity: 0 }} animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.9 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
             <AnimatePresence>
               <motion.span key={ripple} aria-hidden className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-uns"
                 initial={{ scale: 0.2, opacity: ripple ? 0.6 : 0 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} />
@@ -219,3 +231,71 @@ export function CrowdDemo() {
     </div>
   );
 }
+
+/**
+ * The three calls as a chapter: each over a photo of its own market, with the real product frosted on
+ * top. Prices are live from the same store as the product, so the numbers on the glass move.
+ */
+export function CallsChapter() {
+  return (
+    <AktivProvider>
+      <CallsChapterInner />
+    </AktivProvider>
+  );
+}
+
+function CallsChapterInner() {
+  const { prices } = useAktiv();
+  const naira = getMarket("naira-1450")!, match = getMarket("arsenal-mufc")!, btc = getMarket("btc-6pm")!;
+  const p = prices[naira.id];
+  const q = quote(naira, p, "yes", 1000);
+  const back = q.shares * bid(p, "yes");
+  return (
+    <Chapter tone="light" items={[
+      {
+        title: "Every naira has a row",
+        body: "What your shares cost, what stays in your wallet, what selling straight back returns, and what you get if you're wrong. All of it before you pay, with no fee left unexplained.",
+        photo: "/img/m/naira-1450.jpg", alt: "Naira notes counted out by hand", href: "/app/m/naira-1450", cta: "Open this market",
+        panel: (
+          <div>
+            <p className="text-[14px] font-semibold leading-snug">{naira.question}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="rounded-2xl bg-white/[.08] p-3.5"><div className="mute text-[12.5px]">Chance of Yes</div><Pct value={q.chance} className="score mt-1.5 block text-[34px]" /></div>
+              <div className="rounded-2xl bg-white/[.08] p-3.5"><div className="mute text-[12.5px]">If you&apos;re right</div><Naira value={q.payout} className="score mt-1.5 block text-[34px] text-danfo" /></div>
+            </div>
+            <dl className="mt-2 text-[13.5px]">
+              {[["You pay", fmtN(q.cost)], ["If you sell straight back", fmtN(back)], ["If you're wrong", "₦0"]].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-b border-white/[.08] py-2 last:border-0"><dt className="mute">{k}</dt><dd className="font-medium tnum">{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+        ),
+      },
+      {
+        title: "Yes and No are equals",
+        body: "A coloured side is a nudge, and a market must never nudge. Both sides wear the same neutral until you pick, and your pick lights white either way.",
+        photo: "/img/m/arsenal-mufc.jpg", alt: "A packed football stadium under lights", href: "/app/m/arsenal-mufc", cta: "Open this market",
+        panel: (
+          <div>
+            <p className="text-[15px] font-semibold leading-snug">{match.question}</p>
+            <div className="mt-3"><SideButtons m={match} p={prices[match.id]} size="lg" /></div>
+            <p className="mute mt-3 text-[13px]">Same shape, same colour, same weight. Only the price differs.</p>
+          </div>
+        ),
+      },
+      {
+        title: "The Line",
+        body: "Every market shows where reality is now against the line the question draws, so you can judge the gap yourself instead of only reading what the crowd thinks.",
+        photo: "/img/m/btc-6pm.jpg", alt: "A man checking his phone at night", href: "/app/m/btc-6pm", cta: "Open this market",
+        panel: (
+          <div>
+            <p className="text-[15px] font-semibold leading-snug">{btc.question}</p>
+            <div className="mt-4"><Line id={btc.id} /></div>
+          </div>
+        ),
+      },
+    ]} />
+  );
+}
+
+const fmtN = (v: number) => `₦${v.toLocaleString("en-NG", { maximumFractionDigits: 0 })}`;
