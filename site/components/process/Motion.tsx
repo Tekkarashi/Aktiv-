@@ -5,6 +5,7 @@ import type { Finding } from "@/lib/process";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CaretDown } from "@phosphor-icons/react";
 import {
   animate, AnimatePresence, LayoutGroup, motion, useInView, useMotionValue, useReducedMotion,
   useScroll, useSpring, useTransform, type MotionValue,
@@ -178,6 +179,7 @@ function Ring({ s, i }: { s: Spot; i: number }) {
 
 export function AuditPinned({ findings }: { findings: Finding[] }) {
   const [active, setActive] = useState(1);
+  const [open, setOpen] = useState<number[]>([]);
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const items = [...(list.current?.querySelectorAll("[data-n]") ?? [])];
@@ -217,16 +219,45 @@ export function AuditPinned({ findings }: { findings: Finding[] }) {
       <ul ref={list} className="grid gap-2">
         {findings.map((x) => {
           const on = x.n === active;
+          // The three that can cost money are written out; the seven that slow people down open on a tap.
+          const full = x.sev === "H";
+          const shown = full || open.includes(x.n);
+          const body = (
+            <>
+              <p className="mt-1 text-[14px] leading-relaxed text-safaa/80">{x.d}</p>
+              <p className="mt-2.5 rounded-xl bg-white/[.06] px-3 py-2.5 text-[14px] leading-relaxed text-safaa">
+                <b className="font-semibold text-[#E3A582]">In Aktiv!</b> {x.fix}
+              </p>
+            </>
+          );
           return (
             <li key={x.n} data-n={x.n}
-              className={`grid grid-cols-[34px_1fr] gap-3 rounded-2xl p-4 transition-[background-color,box-shadow,opacity] duration-300 ${on ? "bg-white/[.11] shadow-[inset_0_0_0_1px_var(--color-uns)]" : "bg-white/[.04]"}`}>
-              <span className={`mt-0.5 h-fit rounded-full px-2 py-0.5 text-center text-[11px] font-bold ${x.sev === "H" ? "bg-uns text-qarar" : "ring-1 ring-safaa/30"}`}>{x.sev}</span>
+              className={`grid grid-cols-[34px_1fr] gap-3 rounded-2xl transition-[background-color,box-shadow] duration-300 ${full ? "p-4" : "px-4 py-3"} ${on ? "bg-white/[.11] shadow-[inset_0_0_0_1px_var(--color-uns)]" : "bg-white/[.04]"}`}>
+              <span className={`mt-0.5 h-fit rounded-full px-2 py-0.5 text-center text-[11px] font-bold ${full ? "bg-uns text-qarar" : "ring-1 ring-safaa/30"}`}>{x.sev}</span>
               <div>
-                <h3 className="font-cabinet text-[18px] font-bold">{x.n}. {x.t}</h3>
-                <p className="mt-1 text-[14px] leading-relaxed text-safaa/80">{x.d}</p>
-                <p className="mt-2.5 rounded-xl bg-white/[.06] px-3 py-2.5 text-[14px] leading-relaxed text-safaa">
-                  <b className="font-semibold text-[#E3A582]">In Aktiv!</b> {x.fix}
-                </p>
+                {full ? (
+                  <h3 className="font-cabinet text-[18px] font-bold">{x.n}. {x.t}</h3>
+                ) : (
+                  <h3>
+                    <button type="button" aria-expanded={shown} aria-controls={`finding-${x.n}`}
+                      onClick={() => { setOpen((o) => (o.includes(x.n) ? o.filter((k) => k !== x.n) : [...o, x.n])); setActive(x.n); }}
+                      className="flex min-h-7 w-full items-start justify-between gap-3 text-left font-cabinet text-[17px] font-bold">
+                      <span>{x.n}. {x.t}</span>
+                      <CaretDown aria-hidden size={16} weight="bold" className={`mt-1 shrink-0 text-safaa/70 transition-transform duration-200 ${shown ? "rotate-180" : ""}`} />
+                    </button>
+                  </h3>
+                )}
+                {full ? body : (
+                  <AnimatePresence initial={false}>
+                    {shown && (
+                      <motion.div id={`finding-${x.n}`} className="overflow-hidden"
+                        initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: EXPO }}>
+                        {body}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
               </div>
             </li>
           );
@@ -336,7 +367,9 @@ export function MeasuredRows({ rows }: { rows: Row[] }) {
 
 /* ─── Decision log: filter by who made the call; rows slide into place ─── */
 
-export function DecisionLog({ decisions }: { decisions: Decision[] }) {
+export function DecisionLog({ decisions, keyCalls }: { decisions: Decision[]; keyCalls: number[] }) {
+  // Closed: the calls that shaped it, mine, in order. Open: every decision, filterable by who made it.
+  const [all, setAll] = useState(false);
   const tabs = [
     { id: "all", label: "All", test: () => true },
     { id: "me", label: "My calls", test: (d: Decision) => !d.by.startsWith("My agents") },
@@ -344,10 +377,10 @@ export function DecisionLog({ decisions }: { decisions: Decision[] }) {
   ];
   const [tab, setTab] = useState("all");
   const t = tabs.find((x) => x.id === tab)!;
-  const list = decisions.filter(t.test);
+  const list = all ? decisions.filter(t.test) : decisions.filter((d) => keyCalls.includes(d.n));
   return (
     <>
-      <div role="tablist" aria-label="Who made the call" className="mt-8 inline-flex gap-1 rounded-full bg-qarar/[.06] p-1">
+      {all && <div role="tablist" aria-label="Who made the call" className="mt-8 inline-flex gap-1 rounded-full bg-qarar/[.06] p-1">
         {tabs.map((x) => (
           <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => setTab(x.id)}
             className={`relative min-h-10 rounded-full px-4 text-[14px] font-semibold transition-colors ${tab === x.id ? "text-safaa" : "text-qarar/80 hover:text-qarar"}`}>
@@ -355,8 +388,8 @@ export function DecisionLog({ decisions }: { decisions: Decision[] }) {
             <span className="relative">{x.label} <span className="tabular-nums">{decisions.filter(x.test).length}</span></span>
           </button>
         ))}
-      </div>
-      <motion.ol layout className="mt-5 grid gap-2">
+      </div>}
+      <motion.ol id="decision-list" layout className="mt-5 grid gap-2">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((d) => (
             <motion.li key={d.n} layout
@@ -371,6 +404,11 @@ export function DecisionLog({ decisions }: { decisions: Decision[] }) {
           ))}
         </AnimatePresence>
       </motion.ol>
+      <button type="button" aria-expanded={all} aria-controls="decision-list" onClick={() => { setAll((v) => !v); setTab("all"); }}
+        className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-qarar px-6 font-semibold text-safaa transition-colors hover:bg-uns hover:text-qarar">
+        {all ? `Back to the ${keyCalls.length} that shaped it` : `See all ${decisions.length} decisions`}
+        <CaretDown aria-hidden size={16} weight="bold" className={`transition-transform duration-200 ${all ? "rotate-180" : ""}`} />
+      </button>
     </>
   );
 }

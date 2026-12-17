@@ -1,12 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Underline, Circle, Arrow, Cursor, Label, Reveal } from "@/components/process/Marks";
-import { HeroCard, NumberDemo, LinesDemo, TicketDemo, CrowdDemo, ProductFrame } from "@/components/process/Demos";
-import { decisions, findings, lighthouse } from "@/lib/process";
+import { Underline, Circle, Cursor, Label, Reveal } from "@/components/process/Marks";
+import { HeroCard, NumberDemo, LinesDemo, CrowdDemo, ProductFrame } from "@/components/process/Demos";
+import { decisions, findings, keyCalls, lighthouse } from "@/lib/process";
 import { cabinet, switzer } from "./tk-fonts";
 import { Lazy } from "@/components/process/Lazy";
 import { BeforeAfter } from "@/components/process/BeforeAfter";
-import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { AuditPinned, CaseNav, Deck, DecisionLog, DirectionsPick, FloatChips, Magnetic, MeasuredRows, PhotoRing, ScrollAway, Tilt } from "@/components/process/Motion";
 
 /** Splits a line into words that rise out of a mask one after another (CSS only, see .rise in globals). */
@@ -41,7 +40,7 @@ export default function Process() {
         <span className="tk-intro-word font-cabinet">Aktiv<span className="tk-intro-bang">!</span></span>
       </div>
 
-      <CaseNav links={[["research", "Research"], ["audit", "Audit"], ["directions", "Directions"], ["round-2", "Round 2"], ["round-3", "Round 3"], ["system", "System"], ["decisions", "Decisions"]]} />
+      <CaseNav links={[["research", "Research"], ["audit", "Audit"], ["directions", "Directions"], ["rounds", "Rounds"], ["system", "System"], ["decisions", "Decisions"]]} />
 
       <main>
         {/* Hero */}
@@ -82,6 +81,65 @@ export default function Process() {
               </Tilt>
             </div>
           </ScrollAway>
+        </section>
+
+
+        {/* The short version: for a reader who stops here */}
+        <section id="short" className={`${S} scroll-mt-24 pb-20`}>
+          <Reveal>
+            <h2 className="font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">The short version.</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            <Reveal className="h-full">
+              <div className="h-full rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10">
+                <h3 className="font-cabinet text-[22px] font-bold">The problem</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-qarar/80">
+                  Signal, Busha&apos;s prediction market, works. But I found ten places where it costs people money or clarity. The worst three:
+                  the price on the button isn&apos;t the price you pay, ₦86 of every ₦1,000 goes unexplained, and long shots are sold harder than their odds.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05} className="h-full">
+              <div className="h-full rounded-3xl bg-qarar p-6 text-safaa">
+                <h3 className="font-cabinet text-[22px] font-bold">Three calls that answer it</h3>
+                <ul className="mt-2 space-y-2.5 text-[15.5px] leading-relaxed text-safaa/85">
+                  <li><b className="text-safaa">Every naira has a row.</b> What your shares cost, what stays in your wallet, and what selling straight back returns.</li>
+                  <li><b className="text-safaa">Yes and No are equals.</b> A coloured side is a nudge, so neither side is ever coloured.</li>
+                  <li><b className="text-safaa">The Line.</b> Every market shows where reality is now against the line the question draws, not just what the crowd thinks.</li>
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1} className="h-full">
+              <div className="flex h-full flex-col rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10">
+                <h3 className="font-cabinet text-[22px] font-bold">Against Signal, same test</h3>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+                  {[
+                    ["Performance", `${a.performance}`, `${sg.performance}`],
+                    ["Accessibility", `${a.accessibility}`, `${sg.accessibility}`],
+                    ["First big paint", a.lcp, sg.lcp],
+                    ["Page weight", a.weight, sg.weight],
+                  ].map(([k, v, s]) => (
+                    <div key={k}>
+                      <dt className="text-[13px] text-qarar/70">{k}</dt>
+                      <dd className="font-cabinet text-[28px] font-extrabold leading-none tabular-nums">{v}</dd>
+                      <dd className="mt-1 text-[13px] text-qarar/70">Signal {s}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-auto pt-4 text-[13px] text-qarar/70">Lighthouse, mobile, home pages. How it was run is under the results.</p>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#audit" className="inline-flex min-h-12 items-center rounded-full px-6 font-semibold ring-1 ring-qarar/25 transition-colors hover:text-uns-deep hover:ring-uns">
+                Read the audit
+              </a>
+              <a href="https://github.com/Tekkarashi/Aktiv-" className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold ring-1 ring-qarar/25 transition-colors hover:text-uns-deep hover:ring-uns">
+                The code on GitHub <ArrowUpRight aria-hidden size={16} weight="bold" />
+              </a>
+            </div>
+          </Reveal>
         </section>
 
         {/* Brief */}
@@ -194,72 +252,38 @@ export default function Process() {
           ]} />
         </section>
 
-        {/* Round two */}
-        <section id="round-2" className="scroll-mt-20 bg-qarar py-20 text-safaa">
+        {/* Rounds two and three, as one story */}
+        <section id="rounds" className="scroll-mt-20 bg-qarar py-20 text-safaa">
           <div className={S}>
             <Reveal>
               <h2 className="mt-3 max-w-[900px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-                The UX held up. The look didn&apos;t, so I measured before redrawing.
+                The UX held up. The look had to earn it, twice.
               </h2>
-              <p className="mt-5 max-w-[680px] text-[17px] leading-relaxed text-safaa/80">
-                After round one I sent my agents back with notes: keep the Danfo yellow, black and white but make it premium, change the font after research, add sign-in,
-                and take the birthday with a wheel. Here is what the research found and what changed because of it.
-              </p>
-            </Reveal>
-            <div className="mt-10 grid gap-4 lg:grid-cols-3">
-              {[
-                ["42 sites, fonts read from the page", "Stripe uses Söhne, Wise uses Wise Sans, Robinhood uses Capsule Sans, Kalshi uses its own Kalshi Sans in three widths. Signal, Polymarket and Myriad all use Inter. The best money brands own a grotesk with more than one width; prediction markets don't."],
-                ["1,081 families tested for ₦", "I asked Google Fonts for the U+20A6 glyph in every family. 272 draw a real naira sign. Geist, Manrope, DM Sans and Mona Sans don't, so they would fall back to another font mid-price."],
-                ["The gap nobody fills", "Most market cards show only what the crowd thinks, not where reality is right now against the line the question draws. Signal's own hourly markets hide the price being predicted."],
-              ].map(([h, b], i) => (
-                <Reveal key={h} delay={i * 0.05}>
-                  <div className="h-full rounded-3xl bg-white/[.06] p-6 ring-1 ring-white/10">
-                    <h3 className="font-cabinet text-[21px] font-bold leading-tight">{h}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-safaa/75">{b}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal>
-              <figure className="mt-10">
-                <Image src="/process/round2/compare.jpg" alt="First screen at 1440 pixels: Signal, Polymarket, Kalshi and Aktiv! round two, side by side" width={1455} height={915} className="h-auto w-full rounded-2xl ring-1 ring-white/10" />
-                <figcaption className="mt-3 text-[14px] text-safaa/70">
-                  The same first screen, same width. Signal leads with a promo, Polymarket with perps, Kalshi with a sign-up wall. Aktiv! leads with one question, its chance, where reality is, and two prices.
-                </figcaption>
-              </figure>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Round three */}
-        <section id="round-3" className="scroll-mt-20 py-20">
-          <div className={S}>
-            <Reveal>
-              <h2 className="mt-3 max-w-[900px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-                Clear wasn&apos;t enough. It had to look like the news, not a trading desk.
-              </h2>
-              <p className="mt-5 max-w-[680px] text-[17px] leading-relaxed text-qarar/75">
-                After round two I sent them back again: the hierarchy was right but the page was bare. No pictures, no icons, a dashboard feel, and Yes painted yellow
-                as if we wanted people to pick it. So I told my agents to look past the usual products, at what Dribbble, Cosmos and Awwwards put in the spotlight.
+              <p className="mt-5 max-w-[700px] text-[17px] leading-relaxed text-safaa/80">
+                After round one I sent my agents back to make it premium and to change the font, but only after research. After round two the hierarchy
+                was right and the page was bare: no pictures, a dashboard feel, and Yes painted yellow as if we wanted people to pick it.
               </p>
             </Reveal>
             <Reveal>
               <div className="mt-10">
                 <BeforeAfter before="/process/round3/before.jpg" after="/process/round3/after.jpg" w={1600} h={1000}
                   beforeLabel="Round two" afterLabel="Round three" alt="Discover, first screen at 1440 pixels, round three" />
-                <p className="mt-3 text-[14px] text-qarar/65">Drag across to compare the same first screen, round two against round three.</p>
+                <p className="mt-3 text-[14px] text-safaa/70">Drag across to compare the same first screen, round two against round three.</p>
               </div>
             </Reveal>
-            <div className="mt-12 grid gap-8 lg:grid-cols-3">
+            <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["Every market gets a face", "The best Dribbble shot I found gives every market a flag, a logo or a face. Aktiv! now leads with a photo of the thing in question, plus a mark: the Bitcoin logo, the Nigerian flag, or both clubs in their colours."],
-                ["Yes and No are equals", "A yellow Yes is a nudge, and a market must never nudge. Both sides share one neutral style everywhere, and your pick lights white either way. Yellow is the brand, the main action, the line and a settled result."],
-                ["A front page, not a dashboard", "Discover opens on three stories that turn like a front page, photo first. Photos carry from the card into the market page, and phones get a tab bar with Markets, Search and Portfolio."],
+                ["A font that draws the naira", "I had 42 money sites read for their fonts and 1,081 families tested for the ₦ sign; only 272 draw one. The best money brands own a grotesk in more than one width, so Aktiv! uses TikTok Sans: condensed for scores, normal for reading."],
+                ["Yes and No are equals", "A yellow Yes is a nudge, and a market must never nudge. Both sides share one neutral style everywhere, and your pick lights white either way."],
+                ["Every market gets a face", "After twenty Dribbble shots and searches on Cosmos and Awwwards, the pattern was clear: a picture for every market. Aktiv! leads with a photo of the thing in question, plus a flag, a logo or both clubs' colours."],
+                ["A front page, not a dashboard", "Discover opens on three stories that turn like a front page. Photos carry from the card into the market page, and phones get a tab bar."],
+                ["One grade over every photo", "Blacks settle into the page, colour pulled back so no photo out-shouts the yellow, one film grain for every camera. It runs once, offline, so it costs nothing in the browser."],
+                ["Then a hunt for AI tells", "The brief said nothing AI-made, so I had the product and this page checked for the giveaways: numbered labels on every section, dashes as bullets, the same three boxes again and again. All gone."],
               ].map(([h, b], i) => (
-                <Reveal key={h} delay={i * 0.05}>
-                  <div className="border-t-2 border-qarar pt-5">
+                <Reveal key={h} delay={(i % 3) * 0.05}>
+                  <div className="border-t-2 border-safaa/80 pt-5">
                     <h3 className="font-cabinet text-[22px] font-bold leading-tight">{h}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-qarar/75">{b}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-safaa/75">{b}</p>
                   </div>
                 </Reveal>
               ))}
@@ -270,55 +294,6 @@ export default function Process() {
               ["petrol-1100", "Petrol over ₦1,100"], ["grammy-ng", "A Nigerian Grammy"], ["nye-rain", "Rain on New Year's Eve"],
               ["btc-120k", "Bitcoin at $120K"], ["danfo", "Sign-in"], ["naira-dec12", "Settled: the naira at ₦1,480"],
             ].map(([id, label]) => ({ src: `/img/m/${id}.jpg`, label }))} />
-            <Reveal>
-              <figure className="mt-10">
-                <Image src="/process/round3/references.jpg" alt="Twenty prediction-market and trading shots from Dribbble, studied for round three" width={2000} height={1200} className="h-auto w-full rounded-2xl ring-1 ring-qarar/10" />
-                <figcaption className="mt-3 text-[14px] text-qarar/65">
-                  Twenty prediction-market shots from Dribbble, plus searches on Cosmos and Awwwards. What the best ones share: a picture for every market, one big moment instead of equal boxes, and neutral sides.
-                </figcaption>
-              </figure>
-            </Reveal>
-            <Reveal>
-              <figure className="mt-10">
-                <Image src="/process/round3/compare.jpg" alt="First screen at 1440 pixels: Aktiv! round three, Signal, Polymarket, Aktiv! round two, Kalshi and the Dribbble shot, side by side" width={2000} height={917} className="h-auto w-full rounded-2xl ring-1 ring-qarar/10" />
-                <figcaption className="mt-3 text-[14px] text-qarar/65">
-                  The same first screen at the same width, judged on looks this time, not only on hierarchy. Round three is the only one that opens on a picture of the story, with its chance, where reality stands and two equal prices all in one place.
-                </figcaption>
-              </figure>
-            </Reveal>
-            <Reveal>
-              <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-                <div>
-                  <h3 className="font-cabinet text-[32px] font-extrabold leading-[1.04] tracking-[-0.02em]">Then I hunted for AI tells, in this page too.</h3>
-                  <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-qarar/75">
-                    The brief said nothing that looks AI-made, so I had my agents check both the product and this case study against the patterns that give generated work away.
-                  </p>
-                  <ul className="mt-5 space-y-3 text-[15px] leading-relaxed">
-                    {[
-                      ["A numbered label above every section", "Twelve of them on this page. All gone; the headlines carry the sections."],
-                      ["Dashes as bullets, dots as separators", "Lists now lead with their words, or with an icon that means something: a check for what was fixed, an arrow for what comes next. Dots became commas."],
-                      ["“Step 1 to Step 6”", "The verbs are the labels now: Research, Audit, Decide."],
-                      ["The same three boxes, section after section", "Round three is laid out unlike round two."],
-                      ["Stock photos that could be anywhere", "Swapped for Lagos where a good one exists: a tomato stall, the Lekki-Ikoyi bridge, Danfo traffic. One grade over all of them, so they read as one shoot."],
-                      ["A market page that was a stack of panels", "Score and line now sit on the photo. Settlement is three steps, the share is drawn, and the latest calls move."],
-                    ].map(([h, b]) => (
-                      <li key={h} className="flex gap-3">
-                        <Check aria-hidden size={18} weight="bold" className="mt-[3px] shrink-0 text-uns-deep" />
-                        <span><b className="font-semibold">{h}.</b> <span className="text-qarar/75">{b}</span></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <BeforeAfter before="/process/round3/grade-raw.jpg" after="/process/round3/grade-after.jpg" w={1600} h={1000}
-                    beforeLabel="As shot" afterLabel="Night Danfo grade" alt="A Lagos tomato stall with the Night Danfo grade applied" />
-                  <p className="mt-3 text-[14px] text-qarar/65">
-                    The grade: blacks settle into the page colour, colour pulled back 12% so no photo out-shouts the yellow, highlights warmed toward
-                    streetlight, one film grain for every camera. It runs once, offline, when the photos are prepared, so it costs nothing in the browser.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
           </div>
         </section>
 
@@ -388,59 +363,6 @@ export default function Process() {
           </div>
         </section>
 
-        {/* Decisions */}
-        <section id="decisions" className={`${S} scroll-mt-20 py-20`}>
-          <Reveal>
-            <h2 className="mt-3 max-w-[860px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              Each fix answers a finding.
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_440px]">
-            <Reveal>
-              <div className="space-y-8">
-                {[
-                  ["1 + 2", "What you see is what you pay", "The ticket shows shares × average price, and what stays in your wallet. Every naira is accounted for. If your order moves the price by more than 5%, it says so in plain words before you buy."],
-                  ["3", "Risk gets the same size as reward", "“Chance of yes 8%” sits next to “If you're right ₦…” at the same size. Under 15%, a long-shot note appears. Try it: this demo is the 8% inflation market."],
-                  ["4 + 5", "One unit everywhere", "Buttons show the ₦ price of a share. The score shows the chance. No multipliers. Why Yes + No is ₦102 is explained on every market page, drawn as a share split between the two sides."],
-                  ["6", "The payout before you type", "The ticket opens on ₦1,000 with ₦500 / ₦1,000 / ₦5,000 / ₦10,000 presets, so the outcome is visible on arrival."],
-                  ["7", "The real number, and the rules, up front", "Next to the score: “Official rate now ₦1,462/$” and “Yes if below ₦1,450/$”. How it settles, the source and the time are spelled out as three steps on every market page."],
-                ].map(([n, h, b]) => (
-                  <div key={h} className="grid grid-cols-[64px_1fr] gap-4">
-                    <span className="h-fit rounded-full bg-qarar px-2 py-1 text-center font-cabinet text-[13px] font-bold text-safaa">#{n}</span>
-                    <div>
-                      <h3 className="font-cabinet text-[24px] font-bold leading-tight">{h}</h3>
-                      <p className="mt-1.5 text-[16px] leading-relaxed text-qarar/80">{b}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="relative">
-                <Lazy minHeight={760}><TicketDemo /></Lazy>
-                <Arrow className="pointer-events-none absolute -left-24 top-48 hidden h-16 w-28 -scale-x-100 xl:block" />
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="mt-20 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
-            <Reveal>
-              <figure>
-                <Image src="/process/audit/m-home.jpg" alt="Signal on a phone: a promo banner fills the first screen" width={375} height={812} className="mx-auto h-auto w-full max-w-[300px] rounded-[28px] ring-1 ring-qarar/15" />
-                <figcaption className="mt-3 text-center text-[14px]">Signal: the first screen is a promo.</figcaption>
-              </figure>
-            </Reveal>
-            <div className="text-center font-cabinet text-[22px] font-bold">#8 →</div>
-            <Reveal delay={0.06}>
-              <figure>
-                <Image src="/process/aktiv/m-home.jpg" alt="Aktiv! on a phone: the biggest market with Yes and No buttons on the first screen" width={375} height={812} className="mx-auto h-auto w-full max-w-[300px] rounded-[28px] ring-1 ring-qarar/15" />
-                <figcaption className="mt-3 text-center text-[14px]">Aktiv!: a market you can trade, on the first screen.</figcaption>
-              </figure>
-            </Reveal>
-          </div>
-        </section>
-
         {/* Motion */}
         <section className="bg-qarar py-20 text-safaa">
           <div className={`${S} grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]`}>
@@ -505,12 +427,15 @@ export default function Process() {
         </section>
 
         {/* Decision log */}
-        <section className="bg-white/45 py-20">
+        <section id="decisions" className="scroll-mt-20 bg-white/45 py-20">
           <div className={S}>
             <Reveal>
-              <h2 className="mt-3 font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">Every call, in order.</h2>
+              <h2 className="mt-3 font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">The calls that shaped it.</h2>
+              <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-qarar/80">
+                Ten of my own calls, in order. Every decision is logged with its reason: mine, and the ones my agents made on my brief.
+              </p>
             </Reveal>
-            <DecisionLog decisions={decisions} />
+            <DecisionLog decisions={decisions} keyCalls={keyCalls} />
             <Reveal>
               <div className="mt-12 grid gap-6 rounded-3xl bg-qarar p-6 text-safaa sm:p-8 md:grid-cols-2">
                 <div>

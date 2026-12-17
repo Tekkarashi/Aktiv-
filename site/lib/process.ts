@@ -7,6 +7,9 @@ export const lighthouse = {
   aktiv: { performance: 55, perfRange: "53–56", accessibility: 100, bestPractices: 100, seo: 100, lcp: "4.5 s", tbt: "2,420 ms", weight: "646 KB" },
 };
 
+// The calls that shaped Aktiv!, all mine. The log opens on these; the rest are one tap away.
+export const keyCalls = [1, 4, 5, 6, 10, 12, 18, 19, 41, 44];
+
 export type Decision = { n: number; when: string; what: string; why: string; by: "Me" | "Built to my targets" | "My agents, on my brief" };
 
 export const decisions: Decision[] = [
@@ -57,6 +60,7 @@ export const decisions: Decision[] = [
   { n: 45, when: "Round 7", by: "My agents, on my brief", what: "A payout panel rises over the card's foot (or floats over the carousel, which holds while it's open): side, ₦500 / ₦1,000 / ₦5,000, chance and payout at equal size, and Buy. Every audit finding now has an \"In Aktiv!\" line, its own screenshot, and plain wording. Rechecking Signal live corrected finding 7 (the price is behind an unlabelled toggle, not missing) and moved slowness from H to M.", why: "A finding I can't defend on a call shouldn't be on the page. Speed was measured again too: 51, down from 54, still ahead of Signal on every row." },
   { n: 46, when: "Round 7", by: "Me", what: "Grade the whole thing as a judge would, then fix what the grading found: accessibility a stricter checker caught, money protections that rarely showed, speed, and no test suite in the repo.", why: "Lighthouse said 100 for accessibility; axe found 63 problems across four pages. A score isn't the same as checking." },
   { n: 47, when: "Round 7", by: "My agents, on my brief", what: "Fixes: card answers read the same to screen readers as on screen, sign-in has one main region, the audit text passes contrast. Three niche long shots are thinner markets, so the price-impact warning shows at ₦5,000 on a ₦24,600 wallet. The ticket adds \"If you sell straight back\" and says so when the ₦2 spread eats over 10%. Off-screen cards skip layout and numbers paint as text until they first change. 28 end-to-end checks (Playwright, with axe on seven pages) now live in the repo.", why: "Discover went from 51 to 55 and its largest paint from 5.2 s to 4.5 s. Buy ₦1,000 of a 9% long shot and selling straight back returns about ₦763; nobody said so before." },
+  { n: 48, when: "Round 7", by: "Me", what: "Cut this page from 26 screens to 16: a short version up top, the three findings that cost money in full and the rest on a tap, rounds two and three as one story, no section that repeats the audit, and this log opening on my ten calls.", why: "A founder reads the top and the results. The detail stays one tap away." },
 ];
 
 /*
