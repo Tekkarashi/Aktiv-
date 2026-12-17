@@ -1,0 +1,557 @@
+{
+ "https://cash.app/": {
+  "title": "Cash App",
+  "loaded": [],
+  "h1": "system-ui, sans-serif",
+  "body": "system-ui, sans-serif",
+  "btn": null
+ },
+ "https://stripe.com/": {
+  "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+  "loaded": [
+   {
+    "f": "sohne-var",
+    "naira": false
+   },
+   {
+    "f": "SourceCodePro",
+    "naira": false
+   }
+  ],
+  "h1": "sohne-var, \"SF Pro Display\", sans-serif",
+  "body": "sohne-var, \"SF Pro Display\", sans-serif",
+  "btn": "sohne-var, \"SF Pro Display\", sans-serif"
+ },
+ "https://www.coinbase.com/": {
+  "title": "www.coinbase.com",
+  "loaded": [],
+  "h1": "\"Segoe UI\", Tahoma, sans-serif",
+  "body": "\"Segoe UI\", Tahoma, sans-serif",
+  "btn": "Arial"
+ },
+ "https://www.revolut.com/": {
+  "error": "Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."
+ },
+ "https://monzo.com/": {
+  "title": "Monzo | Open a Free Account",
+  "loaded": [],
+  "h1": "MonzoSansDisplay, sans-serif",
+  "body": "MonzoSansText, sans-serif",
+  "btn": "MonzoSansText, sans-serif"
+ },
+ "https://wise.com/": {
+  "title": "Wise: The international account | Money without borders | Wi",
+  "loaded": [
+   {
+    "f": "Wise Sans",
+    "naira": true
+   },
+   {
+    "f": "Inter",
+    "naira": false
+   }
+  ],
+  "h1": "\"Wise Sans\", Inter, Rubik, \"Noto Sans SC\", \"Zen Kaku Gothic Antique\", \"Noto Sans KR\", \"Not",
+  "body": "Inter, Vazirmatn, \"Noto Sans SC\", \"Zen Kaku Gothic Antique\", \"Noto Sans KR\", \"Noto Sans Th",
+  "btn": "Inter, Vazirmatn, \"Noto Sans SC\", \"Zen Kaku Gothic Antique\", \"Noto Sans KR\", \"Noto Sans Th"
+ },
+ "https://robinhood.com/us/en/": {
+  "title": "Robinhood: 24/5 Commission-Free Stock Trading & Investing",
+  "loaded": [
+   {
+    "f": "Capsule Sans Text",
+    "naira": false
+   },
+   {
+    "f": "Phonic",
+    "naira": false
+   },
+   {
+    "f": "Martina Plantijn",
+    "naira": true
+   }
+  ],
+  "h1": "\"Martina Plantijn\", serif",
+  "body": "\"Capsule Sans Text\", sans-serif",
+  "btn": "\"Capsule Sans Text\", sans-serif"
+ },
+ "https://www.chime.com/": {
+  "title": "Chime",
+  "loaded": [
+   {
+    "f": "Source Sans Pro",
+    "naira": false
+   }
+  ],
+  "h1": "\"Source Sans Pro\", sans-serif",
+  "body": "\"Source Sans Pro\", sans-serif",
+  "btn": null
+ },
+ "https://www.klarna.com/": {
+  "title": "Access Denied",
+  "loaded": [],
+  "h1": null,
+  "body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
+  "btn": null
+ },
+ "https://www.kraken.com/": {
+  "title": "www.kraken.com",
+  "loaded": [],
+  "h1": "\"Segoe UI\", Tahoma, sans-serif",
+  "body": "\"Segoe UI\", Tahoma, sans-serif",
+  "btn": "Arial"
+ },
+ "https://mercury.com/": {
+  "title": "Online Business Banking For Startups, Small Businesses & Sca",
+  "loaded": [
+   {
+    "f": "arcadia",
+    "naira": false
+   },
+   {
+    "f": "arcadiaDisplay",
+    "naira": false
+   }
+  ],
+  "h1": "arcadiaDisplay, \"arcadiaDisplay Fallback\"",
+  "body": "arcadia, \"arcadia Fallback\"",
+  "btn": "arcadia, \"arcadia Fallback\""
+ },
+ "https://ramp.com/": {
+  "title": "Spend Management, Corporate Cards & Accounts Payable Solutio",
+  "loaded": [
+   {
+    "f": "Lausanne",
+    "naira": false
+   },
+   {
+    "f": "Material Icons",
+    "naira": false
+   },
+   {
+    "f": "Material Icons Outlined",
+    "naira": false
+   }
+  ],
+  "h1": "Lausanne, Arial, sans-serif",
+  "body": "Lausanne, Arial, sans-serif",
+  "btn": "Lausanne, Arial, sans-serif"
+ },
+ "https://nubank.com.br/": {
+  "title": "Somos incansáveis pra você não precisar ser | Nubank",
+  "loaded": [
+   {
+    "f": "nubankIcons",
+    "naira": false
+   },
+   {
+    "f": "nuSansText",
+    "naira": true
+   },
+   {
+    "f": "nuSansText Fallback",
+    "naira": true
+   },
+   {
+    "f": "nuSansDisplay",
+    "naira": true
+   },
+   {
+    "f": "nuSansDisplay Fallback",
+    "naira": true
+   }
+  ],
+  "h1": "nuSansDisplay, \"nuSansDisplay Fallback\", arial, helvetica",
+  "body": "system-ui, sans-serif",
+  "btn": "nuSansText, \"nuSansText Fallback\", arial, helvetica"
+ },
+ "https://www.binance.com/": {
+  "title": "www.binance.com",
+  "loaded": [],
+  "h1": "\"Segoe UI\", Tahoma, sans-serif",
+  "body": "\"Segoe UI\", Tahoma, sans-serif",
+  "btn": "Arial"
+ },
+ "https://www.brex.com/": {
+  "title": "Brex: The Modern Finance Software Platform | Spend Smarter",
+  "loaded": [
+   {
+    "f": "inter",
+    "naira": false
+   },
+   {
+    "f": "inter Fallback",
+    "naira": true
+   },
+   {
+    "f": "flecha",
+    "naira": false
+   }
+  ],
+  "h1": "inter, \"Inter Display Fallback\", inter, \"inter Fallback\", sans-serif",
+  "body": "inter, \"inter Fallback\", -apple-system, Helvetica, Arial, BlinkMacSystemFont, \"Segoe UI\", ",
+  "btn": "inter, \"inter Fallback\""
+ },
+ "https://n26.com/": {
+  "error": "Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."
+ },
+ "https://plaid.com/": {
+  "title": "Plaid: Enabling all companies to build fintech solutions",
+  "loaded": [
+   {
+    "f": "Plaid Sans",
+    "naira": true
+   },
+   {
+    "f": "Cern",
+    "naira": false
+   }
+  ],
+  "h1": "\"Plaid Sans\", Cern, \"Avenir Next\", Avenir, \"Proxima Nova\", \"Jakarta Plus Sans\", Futura, \"A",
+  "body": "Cern, Helvetica, Arial, sans-serif",
+  "btn": "Cern, Helvetica, Arial, sans-serif"
+ },
+ "https://www.apple.com/apple-card/": {
+  "title": "Apple Card - Apple",
+  "loaded": [
+   {
+    "f": "SF Pro Display",
+    "naira": false
+   },
+   {
+    "f": "SF Pro Text",
+    "naira": true
+   },
+   {
+    "f": "SF Pro Icons",
+    "naira": false
+   }
+  ],
+  "h1": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+  "body": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+  "btn": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+ },
+ "https://public.com/": {
+  "title": "Stocks, Bonds, Crypto & Options AI Investing App - Public.co",
+  "loaded": [
+   {
+    "f": "Invest Pro",
+    "naira": false
+   },
+   {
+    "f": "Inter",
+    "naira": true
+   },
+   {
+    "f": "Denton",
+    "naira": false
+   }
+  ],
+  "h1": "Denton, \"Times New Roman\", serif",
+  "body": "Inter, Helvetica, Arial, sans-serif",
+  "btn": "Inter, Helvetica, Arial, sans-serif"
+ },
+ "https://www.wealthsimple.com/": {
+  "title": "Wealthsimple | More is more",
+  "loaded": [
+   {
+    "f": "the-future",
+    "naira": true
+   },
+   {
+    "f": "tiempos",
+    "naira": false
+   }
+  ],
+  "h1": "the-future, \"system-ui\", \"Helvetica Neue\", \"sans-serif\"",
+  "body": "the-future, system-ui, \"Helvetica Neue\", sans-serif",
+  "btn": "the-future, \"system-ui\", \"Helvetica Neue\", \"sans-serif\""
+ },
+ "https://kuda.com/": {
+  "title": "Kuda | Digital bank built for more: Open an account in minut",
+  "loaded": [
+   {
+    "f": "modena",
+    "naira": true
+   },
+   {
+    "f": "suisse",
+    "naira": true
+   }
+  ],
+  "h1": "modena, sans-serif",
+  "body": "suisse, sans-serif",
+  "btn": "suisse, sans-serif"
+ },
+ "https://moniepoint.com/": {
+  "title": "Power Your Business with Moniepoint Banking Solutions | Moni",
+  "loaded": [
+   {
+    "f": "Inter",
+    "naira": true
+   }
+  ],
+  "h1": "Aventa-ExtraBold, sans-serif",
+  "body": "\"Inter var\", sans-serif",
+  "btn": "Arial"
+ },
+ "https://opayweb.com/": {
+  "title": "OPay ｜ We are Beyond Banking",
+  "loaded": [],
+  "h1": "Graphik, sans-serif",
+  "body": "Graphik, sans-serif",
+  "btn": "Graphik, sans-serif"
+ },
+ "https://www.piggyvest.com/": {
+  "title": "The Better Way To Save & Invest Online - PiggyVest",
+  "loaded": [
+   {
+    "f": "Neue Plak",
+    "naira": false
+   },
+   {
+    "f": "Jakarta",
+    "naira": true
+   },
+   {
+    "f": "Poppins",
+    "naira": false
+   }
+  ],
+  "h1": "Poppins",
+  "body": "Jakarta, sans-serif",
+  "btn": null
+ },
+ "https://paystack.com/": {
+  "title": "Paystack - Modern online and offline payments for Africa",
+  "loaded": [
+   {
+    "f": "Boing",
+    "naira": false
+   },
+   {
+    "f": "Graphik",
+    "naira": false
+   }
+  ],
+  "h1": "Boing, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+  "body": "Graphik, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-ser",
+  "btn": "Graphik, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-ser"
+ },
+ "https://www.palmpay.com/": {
+  "title": "",
+  "loaded": [],
+  "h1": null,
+  "body": "Poppins, sans-serif",
+  "btn": null
+ },
+ "https://flutterwave.com/": {
+  "title": "Endless possibilities for every business - Flutterwave",
+  "loaded": [],
+  "h1": null,
+  "body": "Moderat, sans-serif",
+  "btn": "Moderat, sans-serif"
+ },
+ "https://busha.io/": {
+  "title": "Busha - Homepage",
+  "loaded": [
+   {
+    "f": "Tt Travels Text",
+    "naira": false
+   }
+  ],
+  "h1": null,
+  "body": "Inter, sans-serif",
+  "btn": "Inter, sans-serif"
+ },
+ "https://cowrywise.com/": {
+  "title": "Plan, Save and Invest Online | Get high returns | Cowrywise",
+  "loaded": [
+   {
+    "f": "Rency",
+    "naira": true
+   }
+  ],
+  "h1": "Rency, sans-serif",
+  "body": "Rency, sans-serif",
+  "btn": "Rency, sans-serif"
+ },
+ "https://investbamboo.com/": {
+  "title": "Gain Access To Diverse Investment Options | Invest Bamboo",
+  "loaded": [],
+  "h1": "\"Haffer XH\", Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  "body": "\"Haffer XH\", Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  "btn": "\"Haffer XH\", Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+ },
+ "https://www.chippercash.com/": {
+  "title": "Move Your Money Freely",
+  "loaded": [],
+  "h1": "Graphik, sans-serif",
+  "body": "Graphik, sans-serif",
+  "btn": null
+ },
+ "https://risevest.com/": {
+  "title": "Rise - Dollar investments that help you grow.",
+  "loaded": [],
+  "h1": null,
+  "body": "\"DM Sans\", sans-serif",
+  "btn": "TomatoGrotesk, sans-serif"
+ },
+ "https://www.carbon.ng/": {
+  "title": "www.carbon.ng",
+  "loaded": [],
+  "h1": "\"Segoe UI\", Tahoma, sans-serif",
+  "body": "\"Segoe UI\", Tahoma, sans-serif",
+  "btn": "Arial"
+ },
+ "https://www.fairmoney.io/": {
+  "title": "FairMoney - Quick Loans & Smart Savings in Nigeria",
+  "loaded": [
+   {
+    "f": "Inter",
+    "naira": true
+   }
+  ],
+  "h1": "Inter, sans-serif",
+  "body": "Inter, sans-serif",
+  "btn": "Inter, sans-serif"
+ },
+ "https://kalshi.com/": {
+  "title": "Kalshi - Prediction Market for Trading the Future",
+  "loaded": [],
+  "h1": "\"Kalshi Sans\", kalshiSans, \"kalshiSans Fallback\", sans-serif",
+  "body": "\"Kalshi Sans\", kalshiSans, \"kalshiSans Fallback\", sans-serif",
+  "btn": "\"Kalshi Sans\", kalshiSans, \"kalshiSans Fallback\", sans-serif"
+ },
+ "https://signal.markets/": {
+  "title": "Signal - Trade what you believe",
+  "loaded": [
+   {
+    "f": "Inter Variable",
+    "naira": true
+   }
+  ],
+  "h1": null,
+  "body": "\"Inter Variable\", Inter, sans-serif",
+  "btn": "\"Inter Variable\", Inter, sans-serif"
+ },
+ "https://polymarket.com/": {
+  "title": "Polymarket | The World’s Largest Prediction Market™",
+  "loaded": [
+   {
+    "f": "PPS Inter",
+    "naira": false
+   },
+   {
+    "f": "PM PPS Instrument Sans",
+    "naira": false
+   },
+   {
+    "f": "PM PPS Instrument Sans Fallback",
+    "naira": false
+   },
+   {
+    "f": "interCore",
+    "naira": false
+   },
+   {
+    "f": "interCore Fallback",
+    "naira": true
+   }
+  ],
+  "h1": "interCore, interExtended, \"interCore Fallback\"",
+  "body": "interCore, interExtended, \"interCore Fallback\"",
+  "btn": "interCore, interExtended, \"interCore Fallback\""
+ },
+ "https://www.predictit.org/": {
+  "title": "Attention Required! | Cloudflare",
+  "loaded": [],
+  "h1": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, \"Helvetica Neue\", A",
+  "body": "\"Times New Roman\"",
+  "btn": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, \"Helvetica Neue\", A"
+ },
+ "https://manifold.markets/": {
+  "title": "Manifold",
+  "loaded": [
+   {
+    "f": "Figtree",
+    "naira": false
+   },
+   {
+    "f": "Figtree Fallback",
+    "naira": true
+   },
+   {
+    "f": "icomoon",
+    "naira": false
+   }
+  ],
+  "h1": "icomoon, Figtree, \"Figtree Fallback\", emoji, sans-serif",
+  "body": "icomoon, Figtree, \"Figtree Fallback\", emoji, sans-serif",
+  "btn": "icomoon, Figtree, \"Figtree Fallback\", emoji, sans-serif"
+ },
+ "https://novig.us/": {
+  "title": "Novig: Sports Prediction Market | Trade Peer-to-Peer",
+  "loaded": [
+   {
+    "f": "OOTheranReg",
+    "naira": true
+   },
+   {
+    "f": "OOTheranReg Fallback",
+    "naira": true
+   },
+   {
+    "f": "MonumentGrotesk",
+    "naira": false
+   },
+   {
+    "f": "MonumentGrotesk Fallback",
+    "naira": true
+   }
+  ],
+  "h1": "MonumentGrotesk, \"MonumentGrotesk Fallback\", MonumentGrotesk",
+  "body": "MonumentGrotesk, \"MonumentGrotesk Fallback\", MonumentGrotesk",
+  "btn": "MonumentGrotesk, \"MonumentGrotesk Fallback\", MonumentGrotesk"
+ },
+ "https://myriad.markets/": {
+  "title": "Markets | Myriad",
+  "loaded": [
+   {
+    "f": "Inter",
+    "naira": true
+   },
+   {
+    "f": "Plus Jakarta Sans",
+    "naira": false
+   }
+  ],
+  "h1": "\"Plus Jakarta Sans\", sans-serif",
+  "body": "Inter, sans-serif",
+  "btn": "Inter, sans-serif"
+ },
+ "https://limitless.exchange/": {
+  "title": "Limitless Prediction Market | Forecast Crypto, Sports & Glob",
+  "loaded": [
+   {
+    "f": "Inter",
+    "naira": false
+   },
+   {
+    "f": "Inter Fallback",
+    "naira": true
+   },
+   {
+    "f": "mdNichrome",
+    "naira": true
+   },
+   {
+    "f": "mdNichrome Fallback",
+    "naira": true
+   }
+  ],
+  "h1": "mdNichrome, \"mdNichrome Fallback\"",
+  "body": "Inter, \"Inter Fallback\"",
+  "btn": "Inter, \"Inter Fallback\""
+ }
+}

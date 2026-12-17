@@ -1,0 +1,2178 @@
+[
+ {
+  "family": "Roboto",
+  "category": "Sans Serif",
+  "popularity": 2,
+  "axes": "wdth wght",
+  "year": "2013",
+  "designers": "Christian Robertson, ParaType, Font Bureau"
+ },
+ {
+  "family": "Inter",
+  "category": "Sans Serif",
+  "popularity": 5,
+  "axes": "opsz wght",
+  "year": "2020",
+  "designers": "Rasmus Andersson"
+ },
+ {
+  "family": "Montserrat",
+  "category": "Sans Serif",
+  "popularity": 7,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly"
+ },
+ {
+  "family": "Arimo",
+  "category": "Sans Serif",
+  "popularity": 14,
+  "axes": "wght",
+  "year": "2026",
+  "designers": "Steve Matteson"
+ },
+ {
+  "family": "Roboto Condensed",
+  "category": "Sans Serif",
+  "popularity": 16,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Christian Robertson"
+ },
+ {
+  "family": "Oswald",
+  "category": "Sans Serif",
+  "popularity": 21,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Vernon Adams, Kalapi Gajjar, Cyreal"
+ },
+ {
+  "family": "Nunito",
+  "category": "Sans Serif",
+  "popularity": 24,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Vernon Adams, Cyreal, Jacques Le Bailly"
+ },
+ {
+  "family": "Raleway",
+  "category": "Sans Serif",
+  "popularity": 25,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Matt McInerney, Pablo Impallari, Rodrigo Fuenzalida"
+ },
+ {
+  "family": "Nunito Sans",
+  "category": "Sans Serif",
+  "popularity": 26,
+  "axes": "YTLC opsz wdth wght",
+  "year": "2016",
+  "designers": "Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin"
+ },
+ {
+  "family": "Plus Jakarta Sans",
+  "category": "Sans Serif",
+  "popularity": 33,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Tokotype"
+ },
+ {
+  "family": "Kanit",
+  "category": "Sans Serif",
+  "popularity": 34,
+  "axes": "",
+  "year": "2015",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Archivo",
+  "category": "Sans Serif",
+  "popularity": 39,
+  "axes": "wdth wght",
+  "year": "2016",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Work Sans",
+  "category": "Sans Serif",
+  "popularity": 40,
+  "axes": "wght",
+  "year": "2015",
+  "designers": "Wei Huang"
+ },
+ {
+  "family": "IBM Plex Sans",
+  "category": "Sans Serif",
+  "popularity": 46,
+  "axes": "wdth wght",
+  "year": "2018",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Mulish",
+  "category": "Sans Serif",
+  "popularity": 48,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Vernon Adams, Cyreal, Jacques Le Bailly"
+ },
+ {
+  "family": "Quicksand",
+  "category": "Sans Serif",
+  "popularity": 50,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Andrew Paglinawan"
+ },
+ {
+  "family": "Prompt",
+  "category": "Sans Serif",
+  "popularity": 51,
+  "axes": "",
+  "year": "2016",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Source Sans 3",
+  "category": "Sans Serif",
+  "popularity": 54,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Paul D. Hunt"
+ },
+ {
+  "family": "Saira",
+  "category": "Sans Serif",
+  "popularity": 55,
+  "axes": "wdth wght",
+  "year": "2017",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Space Grotesk",
+  "category": "Sans Serif",
+  "popularity": 57,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Florian Karsten"
+ },
+ {
+  "family": "Inconsolata",
+  "category": "Monospace",
+  "popularity": 58,
+  "axes": "wdth wght",
+  "year": "2010",
+  "designers": "Raph Levien"
+ },
+ {
+  "family": "Black Ops One",
+  "category": "Display",
+  "popularity": 59,
+  "axes": "",
+  "year": "2011",
+  "designers": "James Grieshaber, Eben Sorkin"
+ },
+ {
+  "family": "IBM Plex Mono",
+  "category": "Monospace",
+  "popularity": 60,
+  "axes": "",
+  "year": "2018",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Smooch Sans",
+  "category": "Sans Serif",
+  "popularity": 62,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Fira Sans",
+  "category": "Sans Serif",
+  "popularity": 67,
+  "axes": "",
+  "year": "2014",
+  "designers": "Carrois Apostrophe"
+ },
+ {
+  "family": "Bricolage Grotesque",
+  "category": "Sans Serif",
+  "popularity": 68,
+  "axes": "opsz wdth wght",
+  "year": "2023",
+  "designers": "Mathieu Triay"
+ },
+ {
+  "family": "Anton",
+  "category": "Sans Serif",
+  "popularity": 73,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Inter Tight",
+  "category": "Sans Serif",
+  "popularity": 77,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Rasmus Andersson"
+ },
+ {
+  "family": "Roboto Flex",
+  "category": "Sans Serif",
+  "popularity": 83,
+  "axes": "GRAD XOPQ XTRA YOPQ YTAS YTDE YTFI YTLC YTUC opsz slnt wdth wght",
+  "year": "2022",
+  "designers": "Font Bureau, David Berlow, Santiago Orozco, Irene Vlachou, Ilya Ruderman, Yury Ostromentsky, Mikhail Strukov"
+ },
+ {
+  "family": "Public Sans",
+  "category": "Sans Serif",
+  "popularity": 87,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida"
+ },
+ {
+  "family": "Libre Franklin",
+  "category": "Sans Serif",
+  "popularity": 89,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Impallari Type"
+ },
+ {
+  "family": "Source Code Pro",
+  "category": "Monospace",
+  "popularity": 95,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Paul D. Hunt"
+ },
+ {
+  "family": "Josefin Sans",
+  "category": "Sans Serif",
+  "popularity": 98,
+  "axes": "wght",
+  "year": "2010",
+  "designers": "Santiago Orozco"
+ },
+ {
+  "family": "Lexend",
+  "category": "Sans Serif",
+  "popularity": 110,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Alfa Slab One",
+  "category": "Display",
+  "popularity": 112,
+  "axes": "",
+  "year": "2011",
+  "designers": "JM Solé"
+ },
+ {
+  "family": "M PLUS Rounded 1c",
+  "category": "Sans Serif",
+  "popularity": 115,
+  "axes": "",
+  "year": "2018",
+  "designers": "Coji Morishita, M+ Fonts Project"
+ },
+ {
+  "family": "Cabin",
+  "category": "Sans Serif",
+  "popularity": 117,
+  "axes": "wdth wght",
+  "year": "2011",
+  "designers": "Impallari Type, Rodrigo Fuenzalida"
+ },
+ {
+  "family": "Merriweather Sans",
+  "category": "Sans Serif",
+  "popularity": 118,
+  "axes": "wght",
+  "year": "2013",
+  "designers": "Sorkin Type"
+ },
+ {
+  "family": "Bungee",
+  "category": "Display",
+  "popularity": 123,
+  "axes": "",
+  "year": "2016",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Exo 2",
+  "category": "Sans Serif",
+  "popularity": 130,
+  "axes": "wght",
+  "year": "2013",
+  "designers": "Natanael Gama"
+ },
+ {
+  "family": "Chakra Petch",
+  "category": "Sans Serif",
+  "popularity": 140,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Overpass",
+  "category": "Sans Serif",
+  "popularity": 141,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Delve Withrington, Dave Bailey, Thomas Jockin"
+ },
+ {
+  "family": "Lobster",
+  "category": "Display",
+  "popularity": 145,
+  "axes": "",
+  "year": "2010",
+  "designers": "Impallari Type"
+ },
+ {
+  "family": "Epilogue",
+  "category": "Sans Serif",
+  "popularity": 149,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Tyler Finck, ETC"
+ },
+ {
+  "family": "Baloo 2",
+  "category": "Display",
+  "popularity": 153,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Space Mono",
+  "category": "Monospace",
+  "popularity": 159,
+  "axes": "",
+  "year": "2016",
+  "designers": "Colophon Foundry"
+ },
+ {
+  "family": "IBM Plex Sans Arabic",
+  "category": "Sans Serif",
+  "popularity": 160,
+  "axes": "",
+  "year": "2021",
+  "designers": "Mike Abbink, Bold Monday, Khajag Apelian, Wael Morcos"
+ },
+ {
+  "family": "Comfortaa",
+  "category": "Display",
+  "popularity": 161,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Johan Aakerlund"
+ },
+ {
+  "family": "Unbounded",
+  "category": "Sans Serif",
+  "popularity": 162,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "NaN"
+ },
+ {
+  "family": "M PLUS 1p",
+  "category": "Sans Serif",
+  "popularity": 165,
+  "axes": "",
+  "year": "2017",
+  "designers": "Coji Morishita, M+ Fonts Project"
+ },
+ {
+  "family": "Questrial",
+  "category": "Sans Serif",
+  "popularity": 167,
+  "axes": "",
+  "year": "2011",
+  "designers": "Joe Prince, Laura Meseguer"
+ },
+ {
+  "family": "Maven Pro",
+  "category": "Sans Serif",
+  "popularity": 169,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Joe Prince"
+ },
+ {
+  "family": "Archivo Narrow",
+  "category": "Sans Serif",
+  "popularity": 175,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Asap",
+  "category": "Sans Serif",
+  "popularity": 178,
+  "axes": "wdth wght",
+  "year": "2012",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Lexend Deca",
+  "category": "Sans Serif",
+  "popularity": 181,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Varela Round",
+  "category": "Sans Serif",
+  "popularity": 182,
+  "axes": "",
+  "year": "2011",
+  "designers": "Joe Prince"
+ },
+ {
+  "family": "Geologica",
+  "category": "Sans Serif",
+  "popularity": 188,
+  "axes": "CRSV SHRP slnt wght",
+  "year": "2023",
+  "designers": "Monokrom, Sindre Bremnes, Frode Helland"
+ },
+ {
+  "family": "League Spartan",
+  "category": "Sans Serif",
+  "popularity": 190,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Matt Bailey, Tyler Finck"
+ },
+ {
+  "family": "Exo",
+  "category": "Sans Serif",
+  "popularity": 192,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Natanael Gama, Robin Mientjes"
+ },
+ {
+  "family": "Sarabun",
+  "category": "Sans Serif",
+  "popularity": 215,
+  "axes": "",
+  "year": "2013",
+  "designers": "Suppakit Chalermlarp"
+ },
+ {
+  "family": "Alegreya Sans",
+  "category": "Sans Serif",
+  "popularity": 217,
+  "axes": "",
+  "year": "2013",
+  "designers": "Juan Pablo del Peral, HT Fonts"
+ },
+ {
+  "family": "Readex Pro",
+  "category": "Sans Serif",
+  "popularity": 233,
+  "axes": "HEXP wght",
+  "year": "2021",
+  "designers": "Thomas Jockin, Nadine Chahine, Bonnie Shaver-Troup, Santiago Orozco, Héctor Gómez"
+ },
+ {
+  "family": "Alata",
+  "category": "Sans Serif",
+  "popularity": 244,
+  "axes": "",
+  "year": "2019",
+  "designers": "Spyros Zevelakis, Eben Sorkin"
+ },
+ {
+  "family": "Fira Sans Condensed",
+  "category": "Sans Serif",
+  "popularity": 246,
+  "axes": "",
+  "year": "2016",
+  "designers": "Carrois Apostrophe"
+ },
+ {
+  "family": "Gothic A1",
+  "category": "Sans Serif",
+  "popularity": 247,
+  "axes": "",
+  "year": "2018",
+  "designers": "HanYang I&C Co"
+ },
+ {
+  "family": "Chivo",
+  "category": "Sans Serif",
+  "popularity": 249,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Lexend Giga",
+  "category": "Sans Serif",
+  "popularity": 253,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Montserrat Alternates",
+  "category": "Sans Serif",
+  "popularity": 255,
+  "axes": "",
+  "year": "2012",
+  "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly"
+ },
+ {
+  "family": "Asap Condensed",
+  "category": "Sans Serif",
+  "popularity": 256,
+  "axes": "",
+  "year": "2017",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Alexandria",
+  "category": "Sans Serif",
+  "popularity": 258,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Mohamed Gaber, Julieta Ulanovsky"
+ },
+ {
+  "family": "Encode Sans",
+  "category": "Sans Serif",
+  "popularity": 267,
+  "axes": "wdth wght",
+  "year": "2017",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Signika",
+  "category": "Sans Serif",
+  "popularity": 268,
+  "axes": "GRAD wght",
+  "year": "2011",
+  "designers": "Anna Giedryś"
+ },
+ {
+  "family": "IBM Plex Sans Condensed",
+  "category": "Sans Serif",
+  "popularity": 274,
+  "axes": "",
+  "year": "2018",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Rowdies",
+  "category": "Display",
+  "popularity": 275,
+  "axes": "",
+  "year": "2019",
+  "designers": "Jaikishan Patel"
+ },
+ {
+  "family": "Bangers",
+  "category": "Display",
+  "popularity": 277,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Commissioner",
+  "category": "Sans Serif",
+  "popularity": 290,
+  "axes": "FLAR VOLM slnt wght",
+  "year": "2020",
+  "designers": "Kostas Bartsokas"
+ },
+ {
+  "family": "TikTok Sans",
+  "category": "Sans Serif",
+  "popularity": 291,
+  "axes": "opsz slnt wdth wght",
+  "year": "2025",
+  "designers": "Grilli Type, Contrast Foundry, Type Network"
+ },
+ {
+  "family": "VT323",
+  "category": "Monospace",
+  "popularity": 297,
+  "axes": "",
+  "year": "2011",
+  "designers": "Peter Hull"
+ },
+ {
+  "family": "Paytone One",
+  "category": "Sans Serif",
+  "popularity": 312,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Vazirmatn",
+  "category": "Sans Serif",
+  "popularity": 313,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Saber Rastikerdar"
+ },
+ {
+  "family": "Francois One",
+  "category": "Sans Serif",
+  "popularity": 318,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "IBM Plex Sans Thai",
+  "category": "Sans Serif",
+  "popularity": 324,
+  "axes": "",
+  "year": "2021",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Radio Canada",
+  "category": "Sans Serif",
+  "popularity": 328,
+  "axes": "wdth wght",
+  "year": "2022",
+  "designers": "Charles Daoud, Coppers and Brasses, Alexandre Saumier Demers, Jacques Le Bailly"
+ },
+ {
+  "family": "Didact Gothic",
+  "category": "Sans Serif",
+  "popularity": 330,
+  "axes": "",
+  "year": "2011",
+  "designers": "Daniel Johnson, Cyreal"
+ },
+ {
+  "family": "Bai Jamjuree",
+  "category": "Sans Serif",
+  "popularity": 347,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Encode Sans Condensed",
+  "category": "Sans Serif",
+  "popularity": 352,
+  "axes": "",
+  "year": "2017",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Andika",
+  "category": "Sans Serif",
+  "popularity": 365,
+  "axes": "",
+  "year": "2011",
+  "designers": "SIL International"
+ },
+ {
+  "family": "Signika Negative",
+  "category": "Sans Serif",
+  "popularity": 374,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Anna Giedryś"
+ },
+ {
+  "family": "M PLUS 1",
+  "category": "Sans Serif",
+  "popularity": 376,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Coji Morishita"
+ },
+ {
+  "family": "Krub",
+  "category": "Sans Serif",
+  "popularity": 388,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Alumni Sans",
+  "category": "Sans Serif",
+  "popularity": 389,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Fira Sans Extra Condensed",
+  "category": "Sans Serif",
+  "popularity": 391,
+  "axes": "",
+  "year": "2016",
+  "designers": "Carrois Apostrophe"
+ },
+ {
+  "family": "Goldman",
+  "category": "Display",
+  "popularity": 399,
+  "axes": "",
+  "year": "2020",
+  "designers": "Jaikishan Patel"
+ },
+ {
+  "family": "Monda",
+  "category": "Sans Serif",
+  "popularity": 403,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Overpass Mono",
+  "category": "Monospace",
+  "popularity": 404,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Delve Withrington, Dave Bailey, Thomas Jockin"
+ },
+ {
+  "family": "Unica One",
+  "category": "Display",
+  "popularity": 407,
+  "axes": "",
+  "year": "2012",
+  "designers": "Eduardo Tunni"
+ },
+ {
+  "family": "Lexend Zetta",
+  "category": "Sans Serif",
+  "popularity": 408,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Cousine",
+  "category": "Monospace",
+  "popularity": 414,
+  "axes": "",
+  "year": "2010",
+  "designers": "Steve Matteson"
+ },
+ {
+  "family": "Carlito",
+  "category": "Sans Serif",
+  "popularity": 427,
+  "axes": "",
+  "year": "2023",
+  "designers": "Łukasz Dziedzic"
+ },
+ {
+  "family": "Afacad",
+  "category": "Sans Serif",
+  "popularity": 437,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Kristian Möller, Dicotype"
+ },
+ {
+  "family": "Murecho",
+  "category": "Sans Serif",
+  "popularity": 438,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Neil Summerour"
+ },
+ {
+  "family": "Anek Latin",
+  "category": "Sans Serif",
+  "popularity": 439,
+  "axes": "wdth wght",
+  "year": "2022",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Calistoga",
+  "category": "Display",
+  "popularity": 445,
+  "axes": "",
+  "year": "2019",
+  "designers": "Yvonne Schüttler, Sorkin Type, Eben Sorkin"
+ },
+ {
+  "family": "Georama",
+  "category": "Sans Serif",
+  "popularity": 449,
+  "axes": "wdth wght",
+  "year": "2020",
+  "designers": "Production Type"
+ },
+ {
+  "family": "Mitr",
+  "category": "Sans Serif",
+  "popularity": 468,
+  "axes": "",
+  "year": "2016",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Familjen Grotesk",
+  "category": "Sans Serif",
+  "popularity": 476,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Familjen STHLM AB"
+ },
+ {
+  "family": "Varela",
+  "category": "Sans Serif",
+  "popularity": 478,
+  "axes": "",
+  "year": "2011",
+  "designers": "Joe Prince"
+ },
+ {
+  "family": "Reem Kufi",
+  "category": "Sans Serif",
+  "popularity": 483,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Khaled Hosny, Santiago Orozco"
+ },
+ {
+  "family": "Cabin Condensed",
+  "category": "Sans Serif",
+  "popularity": 501,
+  "axes": "",
+  "year": "2011",
+  "designers": "Impallari Type"
+ },
+ {
+  "family": "Dongle",
+  "category": "Sans Serif",
+  "popularity": 507,
+  "axes": "",
+  "year": "2021",
+  "designers": "Yanghee Ryu"
+ },
+ {
+  "family": "Anuphan",
+  "category": "Sans Serif",
+  "popularity": 508,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Grandstander",
+  "category": "Display",
+  "popularity": 510,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Tyler Finck, ETC"
+ },
+ {
+  "family": "Jura",
+  "category": "Sans Serif",
+  "popularity": 521,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Daniel Johnson, Cyreal"
+ },
+ {
+  "family": "Reddit Sans",
+  "category": "Sans Serif",
+  "popularity": 524,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Stephen Hutchings, OrangeRed"
+ },
+ {
+  "family": "M PLUS 2",
+  "category": "Sans Serif",
+  "popularity": 525,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Coji Morishita"
+ },
+ {
+  "family": "Alegreya Sans SC",
+  "category": "Sans Serif",
+  "popularity": 529,
+  "axes": "",
+  "year": "2013",
+  "designers": "Juan Pablo del Peral, HT Fonts"
+ },
+ {
+  "family": "Fahkwang",
+  "category": "Sans Serif",
+  "popularity": 531,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Baloo Da 2",
+  "category": "Display",
+  "popularity": 533,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "REM",
+  "category": "Sans Serif",
+  "popularity": 535,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Octavio Pardo"
+ },
+ {
+  "family": "Fragment Mono",
+  "category": "Monospace",
+  "popularity": 543,
+  "axes": "",
+  "year": "2022",
+  "designers": "Wei Huang, URW Design Studio"
+ },
+ {
+  "family": "Tomorrow",
+  "category": "Sans Serif",
+  "popularity": 549,
+  "axes": "",
+  "year": "2019",
+  "designers": "Tony de Marco, Monica Rizzolli"
+ },
+ {
+  "family": "Shantell Sans",
+  "category": "Display",
+  "popularity": 552,
+  "axes": "BNCE INFM SPAC wght",
+  "year": "2023",
+  "designers": "Shantell Martin, Arrow Type, Anya Danilova"
+ },
+ {
+  "family": "Potta One",
+  "category": "Display",
+  "popularity": 556,
+  "axes": "",
+  "year": "2020",
+  "designers": "Font Zone 108"
+ },
+ {
+  "family": "Big Shoulders",
+  "category": "Display",
+  "popularity": 560,
+  "axes": "opsz wght",
+  "year": "2025",
+  "designers": "Patric King"
+ },
+ {
+  "family": "Gowun Dodum",
+  "category": "Sans Serif",
+  "popularity": 594,
+  "axes": "",
+  "year": "2021",
+  "designers": "Yanghee Ryu"
+ },
+ {
+  "family": "Chivo Mono",
+  "category": "Monospace",
+  "popularity": 598,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Baloo Bhaijaan 2",
+  "category": "Display",
+  "popularity": 600,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Niramit",
+  "category": "Sans Serif",
+  "popularity": 603,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Barriecito",
+  "category": "Display",
+  "popularity": 609,
+  "axes": "",
+  "year": "2019",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Afacad Flux",
+  "category": "Sans Serif",
+  "popularity": 613,
+  "axes": "slnt wght",
+  "year": "2024",
+  "designers": "Kristian Möller, Dicotype"
+ },
+ {
+  "family": "MuseoModerno",
+  "category": "Display",
+  "popularity": 630,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Baloo Bhai 2",
+  "category": "Display",
+  "popularity": 633,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Anybody",
+  "category": "Display",
+  "popularity": 638,
+  "axes": "wdth wght",
+  "year": "2022",
+  "designers": "Tyler Finck"
+ },
+ {
+  "family": "Pattaya",
+  "category": "Sans Serif",
+  "popularity": 650,
+  "axes": "",
+  "year": "2016",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Science Gothic",
+  "category": "Sans Serif",
+  "popularity": 660,
+  "axes": "CTRS slnt wdth wght",
+  "year": "2025",
+  "designers": "Thomas Phinney, Vassil Kateliev, Brandon Buerkle"
+ },
+ {
+  "family": "Special Gothic Expanded One",
+  "category": "Sans Serif",
+  "popularity": 661,
+  "axes": "",
+  "year": "2025",
+  "designers": "Alistair McCready"
+ },
+ {
+  "family": "K2D",
+  "category": "Sans Serif",
+  "popularity": 662,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Anaheim",
+  "category": "Sans Serif",
+  "popularity": 667,
+  "axes": "wght",
+  "year": "2012",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Livvic",
+  "category": "Sans Serif",
+  "popularity": 669,
+  "axes": "",
+  "year": "2019",
+  "designers": "LV=, Jacques Le Bailly"
+ },
+ {
+  "family": "Marmelad",
+  "category": "Sans Serif",
+  "popularity": 674,
+  "axes": "",
+  "year": "2011",
+  "designers": "Cyreal, Manvel Shmavonyan"
+ },
+ {
+  "family": "Lexend Exa",
+  "category": "Sans Serif",
+  "popularity": 681,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Tilt Warp",
+  "category": "Display",
+  "popularity": 688,
+  "axes": "XROT YROT",
+  "year": "2022",
+  "designers": "Andy Clymer"
+ },
+ {
+  "family": "Alatsi",
+  "category": "Sans Serif",
+  "popularity": 689,
+  "axes": "",
+  "year": "2019",
+  "designers": "Spyros Zevelakis, Eben Sorkin"
+ },
+ {
+  "family": "DynaPuff",
+  "category": "Display",
+  "popularity": 697,
+  "axes": "wdth wght",
+  "year": "2022",
+  "designers": "Toshi Omagari, Jennifer Daniel"
+ },
+ {
+  "family": "Chonburi",
+  "category": "Display",
+  "popularity": 698,
+  "axes": "",
+  "year": "2015",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "IBM Plex Sans Hebrew",
+  "category": "Sans Serif",
+  "popularity": 719,
+  "axes": "",
+  "year": "2021",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Athiti",
+  "category": "Sans Serif",
+  "popularity": 724,
+  "axes": "",
+  "year": "2016",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Chiron GoRound TC",
+  "category": "Sans Serif",
+  "popularity": 736,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Tamcy"
+ },
+ {
+  "family": "Metrophobic",
+  "category": "Sans Serif",
+  "popularity": 741,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Ysabeau Office",
+  "category": "Sans Serif",
+  "popularity": 746,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Christian Thalmann"
+ },
+ {
+  "family": "Anton SC",
+  "category": "Sans Serif",
+  "popularity": 749,
+  "axes": "",
+  "year": "2024",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Special Gothic Condensed One",
+  "category": "Sans Serif",
+  "popularity": 756,
+  "axes": "",
+  "year": "2025",
+  "designers": "Alistair McCready"
+ },
+ {
+  "family": "Cherry Bomb One",
+  "category": "Display",
+  "popularity": 760,
+  "axes": "",
+  "year": "2023",
+  "designers": "Satsuyako"
+ },
+ {
+  "family": "KoHo",
+  "category": "Sans Serif",
+  "popularity": 767,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Rosario",
+  "category": "Sans Serif",
+  "popularity": 772,
+  "axes": "wght",
+  "year": "2011",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Sigmar One",
+  "category": "Display",
+  "popularity": 778,
+  "axes": "",
+  "year": "2011",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Agbalumo",
+  "category": "Display",
+  "popularity": 779,
+  "axes": "",
+  "year": "2023",
+  "designers": "Raphael Alẹ́gbẹ́lẹ́yẹ̀, Sorkin Type, Eben Sorkin"
+ },
+ {
+  "family": "Grenze Gotisch",
+  "category": "Display",
+  "popularity": 783,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "AR One Sans",
+  "category": "Sans Serif",
+  "popularity": 784,
+  "axes": "ARRR wght",
+  "year": "2023",
+  "designers": "Niteesh Yadav"
+ },
+ {
+  "family": "Lexend Peta",
+  "category": "Sans Serif",
+  "popularity": 801,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Recursive",
+  "category": "Sans Serif",
+  "popularity": 803,
+  "axes": "CASL CRSV MONO slnt wght",
+  "year": "2019",
+  "designers": "Arrow Type, Stephen Nixon"
+ },
+ {
+  "family": "Kodchasan",
+  "category": "Sans Serif",
+  "popularity": 811,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Major Mono Display",
+  "category": "Monospace",
+  "popularity": 824,
+  "axes": "",
+  "year": "2018",
+  "designers": "Emre Parlak"
+ },
+ {
+  "family": "Baloo Thambi 2",
+  "category": "Display",
+  "popularity": 829,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Encode Sans Expanded",
+  "category": "Sans Serif",
+  "popularity": 831,
+  "axes": "",
+  "year": "2017",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Amiko",
+  "category": "Sans Serif",
+  "popularity": 839,
+  "axes": "",
+  "year": "2016",
+  "designers": "Impallari Type"
+ },
+ {
+  "family": "Sansita Swashed",
+  "category": "Display",
+  "popularity": 842,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Special Gothic",
+  "category": "Sans Serif",
+  "popularity": 847,
+  "axes": "wdth wght",
+  "year": "2025",
+  "designers": "Alistair McCready"
+ },
+ {
+  "family": "Gluten",
+  "category": "Display",
+  "popularity": 852,
+  "axes": "slnt wght",
+  "year": "2021",
+  "designers": "Tyler Finck, ETC"
+ },
+ {
+  "family": "Bungee Inline",
+  "category": "Display",
+  "popularity": 854,
+  "axes": "",
+  "year": "2016",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Bungee Shade",
+  "category": "Display",
+  "popularity": 872,
+  "axes": "",
+  "year": "2016",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Red Rose",
+  "category": "Display",
+  "popularity": 882,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Jaikishan Patel"
+ },
+ {
+  "family": "Gotu",
+  "category": "Sans Serif",
+  "popularity": 904,
+  "axes": "",
+  "year": "2020",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Tiny5",
+  "category": "Display",
+  "popularity": 915,
+  "axes": "BLED JITT ROND wdth wght",
+  "year": "2024",
+  "designers": "Stefan Schmidt"
+ },
+ {
+  "family": "Baloo Tamma 2",
+  "category": "Display",
+  "popularity": 927,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Encode Sans Semi Condensed",
+  "category": "Sans Serif",
+  "popularity": 940,
+  "axes": "",
+  "year": "2017",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Bellota Text",
+  "category": "Display",
+  "popularity": 943,
+  "axes": "",
+  "year": "2020",
+  "designers": "Kemie Guaida"
+ },
+ {
+  "family": "Arima",
+  "category": "Display",
+  "popularity": 945,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Natanael Gama, Joana Correia, Rosalie Wagner"
+ },
+ {
+  "family": "Nova Mono",
+  "category": "Monospace",
+  "popularity": 949,
+  "axes": "",
+  "year": "2011",
+  "designers": "Wojciech Kalinowski"
+ },
+ {
+  "family": "Finlandica Text",
+  "category": "Sans Serif",
+  "popularity": 971,
+  "axes": "wght",
+  "year": "2026",
+  "designers": "Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen"
+ },
+ {
+  "family": "IBM Plex Sans Thai Looped",
+  "category": "Sans Serif",
+  "popularity": 977,
+  "axes": "",
+  "year": "2021",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Freeman",
+  "category": "Display",
+  "popularity": 998,
+  "axes": "",
+  "year": "2024",
+  "designers": "Rodrigo Fuenzalida, Aoife Mooney, Vernon Adams"
+ },
+ {
+  "family": "Kufam",
+  "category": "Sans Serif",
+  "popularity": 1001,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Original Type, Wael Morcos, Artur Schmal"
+ },
+ {
+  "family": "Thasadith",
+  "category": "Sans Serif",
+  "popularity": 1008,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Baloo Chettan 2",
+  "category": "Display",
+  "popularity": 1014,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Encode Sans Semi Expanded",
+  "category": "Sans Serif",
+  "popularity": 1016,
+  "axes": "",
+  "year": "2017",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Huninn",
+  "category": "Sans Serif",
+  "popularity": 1021,
+  "axes": "",
+  "year": "2025",
+  "designers": "justfont"
+ },
+ {
+  "family": "Reddit Sans Condensed",
+  "category": "Sans Serif",
+  "popularity": 1028,
+  "axes": "wght",
+  "year": "2024",
+  "designers": "Stephen Hutchings, OrangeRed"
+ },
+ {
+  "family": "National Park",
+  "category": "Sans Serif",
+  "popularity": 1036,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Andrea Herstowski, Ben Hoepner, Jeremy Shellhorn"
+ },
+ {
+  "family": "Reddit Mono",
+  "category": "Monospace",
+  "popularity": 1042,
+  "axes": "wght",
+  "year": "2024",
+  "designers": "Stephen Hutchings, OrangeRed"
+ },
+ {
+  "family": "Protest Strike",
+  "category": "Display",
+  "popularity": 1043,
+  "axes": "",
+  "year": "2024",
+  "designers": "Octavio Pardo"
+ },
+ {
+  "family": "Bellota",
+  "category": "Display",
+  "popularity": 1047,
+  "axes": "",
+  "year": "2020",
+  "designers": "Kemie Guaida"
+ },
+ {
+  "family": "Protest Revolution",
+  "category": "Display",
+  "popularity": 1053,
+  "axes": "",
+  "year": "2024",
+  "designers": "Octavio Pardo"
+ },
+ {
+  "family": "M PLUS 1 Code",
+  "category": "Monospace",
+  "popularity": 1065,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Coji Morishita"
+ },
+ {
+  "family": "Tilt Neon",
+  "category": "Display",
+  "popularity": 1083,
+  "axes": "XROT YROT",
+  "year": "2022",
+  "designers": "Andy Clymer"
+ },
+ {
+  "family": "Protest Riot",
+  "category": "Display",
+  "popularity": 1093,
+  "axes": "",
+  "year": "2024",
+  "designers": "Octavio Pardo"
+ },
+ {
+  "family": "Nata Sans",
+  "category": "Sans Serif",
+  "popularity": 1100,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Daniel Uzquiano"
+ },
+ {
+  "family": "Molengo",
+  "category": "Sans Serif",
+  "popularity": 1110,
+  "axes": "",
+  "year": "2010",
+  "designers": "Denis Jacquerye"
+ },
+ {
+  "family": "IBM Plex Sans Devanagari",
+  "category": "Sans Serif",
+  "popularity": 1120,
+  "axes": "",
+  "year": "2021",
+  "designers": "Mike Abbink, Bold Monday"
+ },
+ {
+  "family": "Kablammo",
+  "category": "Display",
+  "popularity": 1132,
+  "axes": "MORF",
+  "year": "2023",
+  "designers": "Vectro Type Foundry, Travis Kochel, Lizy Gershenzon, Daria Cohen, Ethan Cohen"
+ },
+ {
+  "family": "Baloo Paaji 2",
+  "category": "Display",
+  "popularity": 1137,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Road Rage",
+  "category": "Display",
+  "popularity": 1142,
+  "axes": "",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Baloo Bhaina 2",
+  "category": "Display",
+  "popularity": 1155,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Ysabeau SC",
+  "category": "Sans Serif",
+  "popularity": 1156,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Christian Thalmann"
+ },
+ {
+  "family": "Trispace",
+  "category": "Sans Serif",
+  "popularity": 1158,
+  "axes": "wdth wght",
+  "year": "2020",
+  "designers": "Tyler Finck, ETC"
+ },
+ {
+  "family": "Beiruti",
+  "category": "Sans Serif",
+  "popularity": 1159,
+  "axes": "wght",
+  "year": "2024",
+  "designers": "Boutros Fonts, Arlette Boutros, Volker Schnebel"
+ },
+ {
+  "family": "Baloo Tammudu 2",
+  "category": "Display",
+  "popularity": 1174,
+  "axes": "wght",
+  "year": "2016",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Tourney",
+  "category": "Display",
+  "popularity": 1180,
+  "axes": "wdth wght",
+  "year": "2021",
+  "designers": "Tyler Finck, ETC"
+ },
+ {
+  "family": "Story Script",
+  "category": "Sans Serif",
+  "popularity": 1195,
+  "axes": "",
+  "year": "2025",
+  "designers": "Lana Roulhac, Ben Buysse"
+ },
+ {
+  "family": "Varta",
+  "category": "Sans Serif",
+  "popularity": 1201,
+  "axes": "wght",
+  "year": "2020",
+  "designers": "Joana Correia, Viktoriya Grabowska, Eben Sorkin"
+ },
+ {
+  "family": "Honk",
+  "category": "Display",
+  "popularity": 1219,
+  "axes": "MORF SHLN",
+  "year": "2024",
+  "designers": "Ek Type"
+ },
+ {
+  "family": "Truculenta",
+  "category": "Sans Serif",
+  "popularity": 1222,
+  "axes": "opsz wdth wght",
+  "year": "2020",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Lexend Mega",
+  "category": "Sans Serif",
+  "popularity": 1235,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Chocolate Classical Sans",
+  "category": "Sans Serif",
+  "popularity": 1238,
+  "axes": "",
+  "year": "2024",
+  "designers": "Moonlit Owen"
+ },
+ {
+  "family": "Jaro",
+  "category": "Sans Serif",
+  "popularity": 1243,
+  "axes": "opsz",
+  "year": "2024",
+  "designers": "Agyei Archer, Céline Hurka, Mirko Velimirović"
+ },
+ {
+  "family": "Elms Sans",
+  "category": "Sans Serif",
+  "popularity": 1246,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Amarachi Nwauwa, Gida Type Studio"
+ },
+ {
+  "family": "Genos",
+  "category": "Sans Serif",
+  "popularity": 1253,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Iosevka Charon",
+  "category": "Monospace",
+  "popularity": 1269,
+  "axes": "",
+  "year": "2026",
+  "designers": "Juliette Pluto"
+ },
+ {
+  "family": "Pliant",
+  "category": "Sans Serif",
+  "popularity": 1292,
+  "axes": "wdth wght",
+  "year": "2026",
+  "designers": "Non Foundry, Jona Saucedo"
+ },
+ {
+  "family": "Handjet",
+  "category": "Display",
+  "popularity": 1299,
+  "axes": "ELGR ELSH wght",
+  "year": "2020",
+  "designers": "Rosetta, David Březina"
+ },
+ {
+  "family": "Ysabeau",
+  "category": "Sans Serif",
+  "popularity": 1324,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Christian Thalmann"
+ },
+ {
+  "family": "SN Pro",
+  "category": "Sans Serif",
+  "popularity": 1351,
+  "axes": "wght",
+  "year": "2026",
+  "designers": "Tobias Whetton, Supernotes"
+ },
+ {
+  "family": "Braah One",
+  "category": "Sans Serif",
+  "popularity": 1357,
+  "axes": "",
+  "year": "2023",
+  "designers": "Ashish Kumar"
+ },
+ {
+  "family": "Bungee Spice",
+  "category": "Display",
+  "popularity": 1367,
+  "axes": "",
+  "year": "2021",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Ysabeau Infant",
+  "category": "Sans Serif",
+  "popularity": 1368,
+  "axes": "wght",
+  "year": "2023",
+  "designers": "Christian Thalmann"
+ },
+ {
+  "family": "Srisakdi",
+  "category": "Display",
+  "popularity": 1371,
+  "axes": "",
+  "year": "2018",
+  "designers": "Cadson Demak"
+ },
+ {
+  "family": "Montserrat Underline",
+  "category": "Sans Serif",
+  "popularity": 1377,
+  "axes": "wght",
+  "year": "2024",
+  "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly"
+ },
+ {
+  "family": "Ojuju",
+  "category": "Sans Serif",
+  "popularity": 1403,
+  "axes": "wght",
+  "year": "2024",
+  "designers": "Ụdị Foundry, Chisaokwu Joboson, Mirko Velimirović"
+ },
+ {
+  "family": "Oi",
+  "category": "Display",
+  "popularity": 1412,
+  "axes": "",
+  "year": "2021",
+  "designers": "Kostas Bartsokas"
+ },
+ {
+  "family": "Cascadia Code",
+  "category": "Sans Serif",
+  "popularity": 1427,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich"
+ },
+ {
+  "family": "Luxurious Roman",
+  "category": "Display",
+  "popularity": 1434,
+  "axes": "",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Big Shoulders Stencil",
+  "category": "Display",
+  "popularity": 1445,
+  "axes": "opsz wght",
+  "year": "2025",
+  "designers": "Patric King"
+ },
+ {
+  "family": "Reem Kufi Fun",
+  "category": "Sans Serif",
+  "popularity": 1451,
+  "axes": "wght",
+  "year": "2021",
+  "designers": "Khaled Hosny, Santiago Orozco"
+ },
+ {
+  "family": "Lexend Tera",
+  "category": "Sans Serif",
+  "popularity": 1454,
+  "axes": "wght",
+  "year": "2019",
+  "designers": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion"
+ },
+ {
+  "family": "Intel One Mono",
+  "category": "Monospace",
+  "popularity": 1464,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Intel Corporation, Frere-Jones Type"
+ },
+ {
+  "family": "Sigmar",
+  "category": "Display",
+  "popularity": 1471,
+  "axes": "",
+  "year": "2023",
+  "designers": "Vernon Adams"
+ },
+ {
+  "family": "Encode Sans SC",
+  "category": "Sans Serif",
+  "popularity": 1477,
+  "axes": "wdth wght",
+  "year": "2020",
+  "designers": "Impallari Type, Andres Torresi, Jacques Le Bailly"
+ },
+ {
+  "family": "Cascadia Mono",
+  "category": "Sans Serif",
+  "popularity": 1480,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich"
+ },
+ {
+  "family": "Farsan",
+  "category": "Display",
+  "popularity": 1487,
+  "axes": "",
+  "year": "2016",
+  "designers": "Pooja Saxena"
+ },
+ {
+  "family": "Fruktur",
+  "category": "Display",
+  "popularity": 1515,
+  "axes": "",
+  "year": "2013",
+  "designers": "Viktoriya Grabowska, Eben Sorkin"
+ },
+ {
+  "family": "Chiron Hei HK",
+  "category": "Sans Serif",
+  "popularity": 1520,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Tamcy"
+ },
+ {
+  "family": "Tilt Prism",
+  "category": "Display",
+  "popularity": 1524,
+  "axes": "XROT YROT",
+  "year": "2022",
+  "designers": "Andy Clymer"
+ },
+ {
+  "family": "LXGW WenKai Mono TC",
+  "category": "Monospace",
+  "popularity": 1525,
+  "axes": "",
+  "year": "2024",
+  "designers": "LXGW"
+ },
+ {
+  "family": "Reem Kufi Ink",
+  "category": "Sans Serif",
+  "popularity": 1535,
+  "axes": "",
+  "year": "2021",
+  "designers": "Khaled Hosny, Santiago Orozco"
+ },
+ {
+  "family": "Gideon Roman",
+  "category": "Display",
+  "popularity": 1538,
+  "axes": "",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Alumni Sans Pinstripe",
+  "category": "Sans Serif",
+  "popularity": 1540,
+  "axes": "",
+  "year": "2022",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Bungee Outline",
+  "category": "Display",
+  "popularity": 1564,
+  "axes": "",
+  "year": "2016",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Tuffy",
+  "category": "Sans Serif",
+  "popularity": 1615,
+  "axes": "",
+  "year": "2025",
+  "designers": "Thatcher Ulrich"
+ },
+ {
+  "family": "Alumni Sans Inline One",
+  "category": "Display",
+  "popularity": 1620,
+  "axes": "",
+  "year": "2022",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Lunasima",
+  "category": "Sans Serif",
+  "popularity": 1623,
+  "axes": "",
+  "year": "2023",
+  "designers": "The DocRepair Project, Google"
+ },
+ {
+  "family": "Foldit",
+  "category": "Display",
+  "popularity": 1626,
+  "axes": "wght",
+  "year": "2022",
+  "designers": "Sophia Tai"
+ },
+ {
+  "family": "Bungee Hairline",
+  "category": "Display",
+  "popularity": 1648,
+  "axes": "",
+  "year": "2016",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Alumni Sans Collegiate One",
+  "category": "Sans Serif",
+  "popularity": 1651,
+  "axes": "",
+  "year": "2022",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Iosevka Charon Mono",
+  "category": "Monospace",
+  "popularity": 1674,
+  "axes": "",
+  "year": "2026",
+  "designers": "Juliette Pluto"
+ },
+ {
+  "family": "Bungee Tint",
+  "category": "Display",
+  "popularity": 1676,
+  "axes": "",
+  "year": "2024",
+  "designers": "David Jonathan Ross"
+ },
+ {
+  "family": "Alumni Sans SC",
+  "category": "Sans Serif",
+  "popularity": 1712,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Protest Guerrilla",
+  "category": "Display",
+  "popularity": 1717,
+  "axes": "",
+  "year": "2024",
+  "designers": "Octavio Pardo"
+ },
+ {
+  "family": "Lilex",
+  "category": "Monospace",
+  "popularity": 1743,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Mikhael Khrustik"
+ },
+ {
+  "family": "Agu Display",
+  "category": "Display",
+  "popularity": 1765,
+  "axes": "MORF",
+  "year": "2024",
+  "designers": "Seun Badejo"
+ },
+ {
+  "family": "Sankofa Display",
+  "category": "Sans Serif",
+  "popularity": 1780,
+  "axes": "",
+  "year": "2024",
+  "designers": "Batsirai Madzonga"
+ },
+ {
+  "family": "M PLUS U",
+  "category": "Sans Serif",
+  "popularity": 1790,
+  "axes": "wght",
+  "year": "2026",
+  "designers": "Coji Morishita"
+ },
+ {
+  "family": "M PLUS Code Latin",
+  "category": "Sans Serif",
+  "popularity": 1818,
+  "axes": "wdth wght",
+  "year": "2021",
+  "designers": "Coji Morishita"
+ },
+ {
+  "family": "Savate",
+  "category": "Sans Serif",
+  "popularity": 1821,
+  "axes": "wght",
+  "year": "2025",
+  "designers": "Plomb Type, Max Esnée"
+ },
+ {
+  "family": "Chokokutai",
+  "category": "Display",
+  "popularity": 1833,
+  "axes": "",
+  "year": "2023",
+  "designers": "Font Zone 108"
+ },
+ {
+  "family": "Bahianita",
+  "category": "Display",
+  "popularity": 1844,
+  "axes": "",
+  "year": "2019",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Tiny5 Duo",
+  "category": "Display",
+  "popularity": 1873,
+  "axes": "BLED JITT ROND wdth wght",
+  "year": "2026",
+  "designers": "Stefan Schmidt"
+ },
+ {
+  "family": "Moo Lah Lah",
+  "category": "Display",
+  "popularity": 1875,
+  "axes": "",
+  "year": "2021",
+  "designers": "Robert Leuschke"
+ },
+ {
+  "family": "Asap Sharp",
+  "category": "Sans Serif",
+  "popularity": 1882,
+  "axes": "wdth wght",
+  "year": "2026",
+  "designers": "Omnibus-Type"
+ },
+ {
+  "family": "Finlandica Headline",
+  "category": "Sans Serif",
+  "popularity": 1890,
+  "axes": "wght",
+  "year": "2026",
+  "designers": "Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen"
+ },
+ {
+  "family": "Big Shoulders Inline",
+  "category": "Display",
+  "popularity": 1897,
+  "axes": "opsz wght",
+  "year": "2025",
+  "designers": "Patric King"
+ },
+ {
+  "family": "Saira Stencil",
+  "category": "Display",
+  "popularity": 1911,
+  "axes": "wdth wght",
+  "year": "2026",
+  "designers": "Hector Gatti, Omnibus-Type"
+ },
+ {
+  "family": "Tac One",
+  "category": "Sans Serif",
+  "popularity": 1937,
+  "axes": "",
+  "year": "2024",
+  "designers": "Afrotype, Seyi Olusanya, Eyiyemi Adegbite, David Udoh, Mirko Velimirović"
+ }
+]

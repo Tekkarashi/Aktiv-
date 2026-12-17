@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Aktiv! type specimen, round 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=Science+Gothic:wdth,wght@50..200,100..900&family=Georama:wdth,wght@62.5..150,100..900&family=Geologica:wght@100..900&family=Finlandica+Headline:wght@100..900&family=Finlandica+Text:wght@100..900&family=Elms+Sans:wght@100..900&family=National+Park:wght@200..800&family=Special+Gothic:wdth,wght@75..125,400..700&family=Fragment+Mono&family=Reddit+Mono:wght@200..900&family=Intel+One+Mono:wght@300..700&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0c0c0b; --card:#161614; --line:rgba(255,255,255,.08); --ink:#f4f2ea; --mute:rgba(244,242,234,.56); --y:#ffd21f; }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:14px/1.4 system-ui; padding:40px; -webkit-font-smoothing:antialiased }
+  h1 { font:600 15px system-ui; color:var(--mute); margin-bottom:28px }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px }
+  .card { background:var(--card); border-radius:22px; padding:24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .tag { font:500 12px system-ui; color:var(--y); margin-bottom:18px; display:flex; justify-content:space-between }
+  .tag b { color:var(--mute); font-weight:400 }
+  .cat { font-size:12px; color:var(--mute); margin-bottom:8px }
+  .q { font-size:23px; line-height:1.18; letter-spacing:-.015em; font-weight:600; margin-bottom:22px; text-wrap:balance }
+  .row { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px }
+  .pct { font-size:76px; line-height:.86; letter-spacing:-.04em; font-weight:700; font-variant-numeric:tabular-nums }
+  .pct small { font-size:.42em; letter-spacing:0; margin-left:2px; color:var(--mute); font-weight:600 }
+  .now { text-align:right; font-size:12.5px; color:var(--mute); line-height:1.5 }
+  .now span { color:var(--ink); font-size:15px; display:block }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px }
+  .b { border-radius:14px; padding:13px 14px; font-size:15px; font-weight:600; display:flex; justify-content:space-between }
+  .yes { background:var(--y); color:#0c0c0b } .no { background:rgba(255,255,255,.07) }
+  .body { font-size:13.5px; color:var(--mute); line-height:1.5 }
+  .mono { font-variant-numeric:tabular-nums }
+</style></head><body>
+<h1>Aktiv! type candidates on Night Danfo. Every face here draws ₦ itself (checked in the font's cmap, not by eye).</h1>
+<div class="grid" id="g"></div>
+<script>
+const C = [
+  ["TikTok Sans + Fragment Mono", "Grilli Type × Contrast Foundry, 2025", "'TikTok Sans'", "'Fragment Mono'", "font-stretch:82%"],
+  ["Science Gothic + Reddit Mono", "Thomas Phinney et al., 2025", "'Science Gothic'", "'Reddit Mono'", "font-stretch:80%"],
+  ["Georama + Fragment Mono", "Production Type, 2020", "'Georama'", "'Fragment Mono'", "font-stretch:80%"],
+  ["Geologica + Intel One Mono", "Monokrom, 2023", "'Geologica'", "'Intel One Mono'", ""],
+  ["Finlandica + Fragment Mono", "Helsinki Type Studio, 2026", "'Finlandica Headline'", "'Fragment Mono'", ""],
+  ["Special Gothic + Reddit Mono", "Alistair McCready, 2025", "'Special Gothic'", "'Reddit Mono'", "font-stretch:78%"],
+  ["Elms Sans + Fragment Mono", "2025", "'Elms Sans'", "'Fragment Mono'", ""],
+  ["National Park + Reddit Mono", "2025", "'National Park'", "'Reddit Mono'", ""],
+  ["Baseline: Inter (Signal, Polymarket, Myriad)", "the category default", "'Inter'", "'Inter'", ""],
+];
+document.getElementById("g").innerHTML = C.map(([n, by, f, m, pctStyle]) => `
+ <div class="card" style="font-family:${f}">
+  <div class="tag">${n}<b>${by}</b></div>
+  <div class="cat">Economy · closes Thu 31 Dec</div>
+  <div class="q">Will the naira close stronger than ₦1,450 to the dollar on 31 December?</div>
+  <div class="row"><div class="pct" style="${pctStyle}">63<small>%</small></div>
+   <div class="now" style="font-family:${m}">official rate now<span>₦1,462/$</span>₦12 off the line</div></div>
+  <div class="btns"><div class="b yes">Yes <span class="mono">₦64</span></div><div class="b no">No <span class="mono">₦38</span></div></div>
+  <div class="body">15 shares at ₦64.00 pays <b style="color:var(--ink)">₦1,500</b> if you're right. ₦48.2M traded by 6,104 people.</div>
+ </div>`).join("");
+</script>
+</body></html>

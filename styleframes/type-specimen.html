@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aktiv! type specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fragment+Mono&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Chivo:wght@100..900&family=Chivo+Mono:wght@100..900&family=Libre+Franklin:wght@100..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400..800&family=Big+Shoulders:opsz,wght@10..72,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --danfo:#F4B400; --ink:#121110; --chalk:#FFFDF6; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background:#0d0c0b; color:var(--chalk); font: 14px/1.4 system-ui; padding: 32px; }
+  h1 { font: 600 13px/1 system-ui; letter-spacing:.08em; text-transform:uppercase; color:#999; margin-bottom: 20px; }
+  .row { display:grid; grid-template-columns: 180px 1fr 1fr; gap: 16px; margin-bottom: 16px; align-items: stretch; }
+  .name { color:#bbb; padding-top: 18px; }
+  .name b { display:block; color:#fff; font-size: 16px; margin-bottom: 4px; }
+  .card { border-radius: 22px; padding: 22px 24px; }
+  .dark { background: #1a1917; color: var(--chalk); }
+  .light { background: var(--chalk); color: var(--ink); }
+  .q { font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+  .score { display:flex; align-items: baseline; gap: 18px; margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .big { font-size: 84px; line-height: .9; letter-spacing: -0.04em; font-weight: 700; }
+  .pct { font-size: 28px; font-weight: 500; opacity: .6; margin-left: 2px; }
+  .no { opacity: .38; }
+  .money { margin-top: 12px; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .money span { color: var(--danfo); }
+  .light .money span { color: #9a6f00; }
+  .btns { display:flex; gap: 8px; margin-top: 14px; }
+  .btn { flex:1; border-radius: 999px; padding: 12px; text-align:center; font-weight: 600; font-size: 15px; }
+  .dark .y { background: var(--danfo); color: var(--ink); } .dark .n { background: rgba(255,255,255,.1); }
+  .light .y { background: var(--ink); color: var(--danfo); } .light .n { background: rgba(18,17,16,.07); }
+  .meta { font-size: 11px; letter-spacing: .04em; opacity: .6; margin-bottom: 10px; }
+  .body { margin-top: 12px; font-size: 14px; line-height: 1.5; opacity: .75; font-weight: 400; }
+</style>
+</head>
+<body>
+<h1>Aktiv! type candidates · same content, same sizes · ₦ glyph check</h1>
+<div id="rows"></div>
+<script>
+const fonts = [
+  ["Now: Big Shoulders + Familjen", "current build · poster-like, ₦ draws badly", "'Familjen Grotesk'", "'Big Shoulders'", "", "'Familjen Grotesk'"],
+  ["A · Archivo + Fragment Mono", "one family, width axis 62–125: condensed scores, normal UI · Omnibus-Type", "'Archivo'", "'Archivo'", "font-stretch:72%; font-weight:800", "'Fragment Mono'"],
+  ["B · Chivo + Chivo Mono", "grotesque superfamily · Omnibus-Type", "'Chivo'", "'Chivo'", "font-weight:800", "'Chivo Mono'"],
+  ["C · Libre Franklin + Plex Mono", "Franklin Gothic lineage: the classic headline and scoreboard face", "'Libre Franklin'", "'Libre Franklin'", "font-weight:800", "'IBM Plex Mono'"],
+  ["D · Bricolage Grotesque + Chivo Mono", "optical-size display, warmer and quirkier", "'Bricolage Grotesque'", "'Bricolage Grotesque'", "font-weight:700", "'Chivo Mono'"],
+  ["E · IBM Plex Sans + Plex Mono", "engineered, fintech-neutral", "'IBM Plex Sans'", "'IBM Plex Sans'", "font-weight:700", "'IBM Plex Mono'"],
+  ["F · Inter Tight", "what Signal is built on (Inter): shown only as the baseline", "'Inter Tight'", "'Inter Tight'", "font-weight:700", "'IBM Plex Mono'"],
+];
+const card = (cls, body, disp, dstyle, mono) => `
+  <div class="card ${cls}" style="font-family:${body}">
+    <div class="meta" style="font-family:${mono}">ECONOMY · CLOSES 31 DEC · ₦48.2M TRADED</div>
+    <div class="q">Will the naira close stronger than ₦1,450 to the dollar on 31 December?</div>
+    <div class="score" style="font-family:${disp};${dstyle}">
+      <div class="big">63<span class="pct">%</span></div><div class="big no">37<span class="pct">%</span></div>
+    </div>
+    <div class="money" style="font-family:${disp};${dstyle}">If you're right <span>₦1,500</span></div>
+    <div class="btns"><div class="btn y">Yes · ₦64</div><div class="btn n">No · ₦38</div></div>
+    <div class="body">15 shares × ₦64.00 average · ₦39.95 stays in your wallet. Settles on the CBN closing rate at 4:00 PM WAT.</div>
+  </div>`;
+document.getElementById("rows").innerHTML = fonts.map(([n, note, body, disp, ds, mono]) => `
+  <div class="row"><div class="name"><b>${n}</b>${note}</div>${card("dark", body, disp, ds, mono)}${card("light", body, disp, ds, mono)}</div>`).join("");
+</script>
+</body>
+</html>

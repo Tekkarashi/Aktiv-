@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Security print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E6ECE6;      /* security paper, cool */
+    --paper-2:#DCE4DD;
+    --indigo:#1B2550;     /* intaglio ink */
+    --green:#1E5A47;      /* second ink */
+    --seal:#B3322B;       /* overprint, used once */
+    --rule:rgba(27,37,80,.18);
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--indigo);font-family:"Instrument Sans",sans-serif;min-height:100vh;overflow:hidden}
+  .frame{position:relative;width:1440px;height:900px;margin:0 auto;padding:32px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.02em}
+  .mark{font-family:"Bodoni Moda";font-weight:700;font-size:26px;letter-spacing:-.01em}
+  .mark small{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.14em;margin-left:10px;opacity:.6;text-transform:uppercase}
+  nav{display:flex;gap:28px;opacity:.75}
+  .wallet{font-family:"IBM Plex Mono";font-size:12px;border:1px solid var(--rule);padding:8px 14px;border-radius:999px}
+  .grid{display:grid;grid-template-columns:1fr 520px 400px;gap:40px;margin-top:56px;align-items:start}
+  .eyebrow{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+  h1{font-family:"Bodoni Moda";font-weight:500;font-size:52px;line-height:1.02;letter-spacing:-.02em;margin-top:18px}
+  .meta{margin-top:28px;font-size:14px;line-height:1.6;color:rgba(27,37,80,.75)}
+  .rules{margin-top:36px;padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:rgba(255,255,255,.35)}
+  .rules b{display:block;font-family:"IBM Plex Mono";font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--green)}
+  .rules p{font-size:14px;line-height:1.55}
+  .rosette{position:relative;width:520px;height:520px}
+  .rosette svg{position:absolute;inset:0}
+  .centre{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .price{font-family:"Bodoni Moda";font-weight:700;font-size:150px;line-height:.85;letter-spacing:-.04em}
+  .price sup{font-size:40px;vertical-align:top;margin-right:4px;position:relative;top:18px}
+  .cap{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px}
+  .note{position:relative;border-radius:18px;background:var(--paper-2);border:1px solid var(--rule);padding:22px;overflow:hidden}
+  .note::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(27,37,80,.25);border-radius:12px;pointer-events:none}
+  .serial{display:flex;justify-content:space-between;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;color:var(--seal)}
+  .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .side{border-radius:12px;padding:14px;border:1px solid var(--rule);font-size:13px}
+  .side strong{display:block;font-family:"Bodoni Moda";font-size:34px;font-weight:700;letter-spacing:-.02em}
+  .side.on{background:var(--indigo);color:var(--paper);border-color:var(--indigo)}
+  .amt{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:10px}
+  .amt span{font-size:13px;opacity:.7}.amt b{font-family:"Bodoni Moda";font-size:40px}
+  .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule)}
+  .row:last-of-type{border:0}
+  .pay{margin-top:12px;padding:14px;border-radius:12px;background:rgba(30,90,71,.1);color:var(--green)}
+  .pay b{font-family:"Bodoni Moda";font-size:30px;display:block}
+  button{margin-top:16px;width:100%;height:52px;border:0;border-radius:999px;background:var(--indigo);color:var(--paper);font:600 15px "Instrument Sans";cursor:pointer}
+  .tag{position:absolute;left:48px;bottom:28px;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div class="mark">Shebi<small>working name</small></div>
+    <nav><span>Markets</span><span>Portfolio</span><span>How it settles</span></nav>
+    <div class="wallet">₦24,600.00</div>
+  </header>
+  <div class="grid">
+    <section>
+      <div class="eyebrow">Economics · closes 31 Dec, 4:00 PM WAT</div>
+      <h1>Will the naira close stronger than ₦1,450 to the dollar on 31&nbsp;December?</h1>
+      <p class="meta">₦48.2M traded · 6,104 traders · price moved +4 today after the CBN's Friday auction.</p>
+      <div class="rules"><b>How this settles</b><p>YES if the CBN's official closing rate on 31 Dec 2026 is below ₦1,450/$. Source: cbn.gov.ng exchange-rate page, read at 4:00 PM WAT.</p></div>
+    </section>
+    <div class="rosette">
+      <svg id="g" viewBox="-260 -260 520 520"></svg>
+      <div class="centre"><div><div class="price"><sup>₦</sup><span id="p">63</span></div><div class="cap">a YES share · 63% chance</div></div></div>
+    </div>
+    <aside class="note">
+      <div class="serial"><span>NOTE № SH-031226-0063</span><span>PAYS ₦100 IF RIGHT</span></div>
+      <div class="sides">
+        <div class="side on">YES<strong>₦63</strong></div>
+        <div class="side">NO<strong>₦39</strong></div>
+      </div>
+      <div class="amt"><span>You put in</span><b>₦5,000</b></div>
+      <div class="row"><span>Shares</span><span>79</span></div>
+      <div class="row"><span>Spread (why YES + NO is ₦102)</span><span>₦2</span></div>
+      <div class="pay">If YES, you get<b>₦7,900</b></div>
+      <button>Buy 79 YES shares</button>
+    </aside>
+  </div>
+  <div class="tag">Direction A · Security print — every share is a note that pays ₦100 if you're right</div>
+</div>
+<script>
+// Guilloché rosette: hypotrochoid bands; density follows the probability.
+const svg=document.getElementById('g'),NS='http://www.w3.org/2000/svg';
+function band(R,r,d,turns,col,w,op){
+  let p='';for(let i=0;i<=turns*360;i+=1.2){const t=i*Math.PI/180;
+    const x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);p+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  const el=document.createElementNS(NS,'path');el.setAttribute('d',p);el.setAttribute('fill','none');
+  el.setAttribute('stroke',col);el.setAttribute('stroke-width',w);el.setAttribute('opacity',op);return el}
+const g1=document.createElementNS(NS,'g'),g2=document.createElementNS(NS,'g');
+g1.appendChild(band(220,21,58,21,'#1B2550',.6,.55));
+g2.appendChild(band(176,13,30,13,'#1E5A47',.6,.5));
+const prob=.63, arc=document.createElementNS(NS,'circle');
+arc.setAttribute('r',248);arc.setAttribute('fill','none');arc.setAttribute('stroke','#1B2550');arc.setAttribute('stroke-width',3);
+arc.setAttribute('stroke-dasharray',`${2*Math.PI*248*prob} 2000`);arc.setAttribute('transform','rotate(-90)');arc.setAttribute('stroke-linecap','round');
+svg.append(g1,g2,arc);
+let a=0;(function spin(){a+=.04;g1.setAttribute('transform',`rotate(${a})`);g2.setAttribute('transform',`rotate(${-a*1.6})`);requestAnimationFrame(spin)})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · The crowd</title>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--fog:#E7EAEC;--ink:#14171A;--lagoon:#0E6B66;--laterite:#B8502F;--line:rgba(20,23,26,.12)}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--fog);color:var(--ink);font-family:"Host Grotesk",sans-serif;overflow:hidden}
+  .frame{position:relative;width:1440px;height:900px;margin:0 auto}
+  canvas{position:absolute;inset:0}
+  header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:28px 48px;font-size:14px}
+  .mark{font-weight:700;font-size:24px;letter-spacing:-.03em}
+  .mark small{font:400 10px "JetBrains Mono";letter-spacing:.14em;margin-left:8px;opacity:.55;text-transform:uppercase}
+  nav{display:flex;gap:28px;opacity:.7}
+  .top{position:relative;padding:12px 48px 0;max-width:900px}
+  .eyebrow{font:500 11px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  h1{font-weight:600;font-size:46px;line-height:1.04;letter-spacing:-.035em;margin-top:12px}
+  .legend{position:absolute;top:330px;font-weight:600}
+  .legend .n{font-size:120px;line-height:.85;letter-spacing:-.06em;font-weight:700}
+  .legend .l{font:500 12px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+  .yes{left:48px;color:var(--lagoon)}.no{left:760px;color:var(--laterite)}
+  .ticket{position:absolute;right:48px;top:150px;width:380px;background:rgba(255,255,255,.72);backdrop-filter:blur(0);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--fog);padding:5px;border-radius:14px}
+  .seg div{padding:12px;border-radius:10px;text-align:center;font-weight:600;font-size:14px}
+  .seg .on{background:var(--lagoon);color:#fff}
+  .amt{font-size:52px;font-weight:700;letter-spacing:-.04em;margin-top:18px}
+  .r{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .pay{margin-top:14px;border-radius:14px;padding:14px;background:rgba(14,107,102,.1);color:var(--lagoon);font-weight:500}
+  .pay b{display:block;font-size:34px;letter-spacing:-.03em}
+  button{margin-top:14px;width:100%;height:54px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 15px "Host Grotesk"}
+  .you{margin-top:12px;font:400 12px "JetBrains Mono";opacity:.6;text-align:center}
+  .foot{position:absolute;left:48px;bottom:60px;font-size:14px;max-width:640px;line-height:1.5;opacity:.8}
+  .tag{position:absolute;left:48px;bottom:24px;font:500 11px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+</style>
+</head>
+<body>
+<div class="frame">
+  <canvas id="c" width="2880" height="1800" style="width:1440px;height:900px"></canvas>
+  <header><div class="mark">Shebi<small>working name</small></div><nav><span>Markets</span><span>Portfolio</span><span>How it settles</span><span>₦24,600</span></nav></header>
+  <div class="top">
+    <div class="eyebrow">Economics · closes 31 Dec, 4:00 PM WAT · 6,104 people have a view</div>
+    <h1>Will the naira close stronger than ₦1,450 to the dollar on 31&nbsp;December?</h1>
+  </div>
+  <div class="legend yes"><div class="n">63%</div><div class="l">say yes · ₦63 a share</div></div>
+  <div class="legend no"><div class="n">37%</div><div class="l">say no · ₦39 a share</div></div>
+  <aside class="ticket">
+    <div class="seg"><div class="on">YES ₦63</div><div>NO ₦39</div></div>
+    <div class="amt">₦5,000</div>
+    <div class="r"><span>Shares</span><span>79</span></div>
+    <div class="r"><span>Spread</span><span>₦2</span></div>
+    <div class="pay">If YES, you get<b>₦7,900</b></div>
+    <button>Join the YES side</button>
+    <div class="you">Your 79 shares join the crowd as one dot</div>
+  </aside>
+  <p class="foot">Every dot is ₦10,000 of conviction. Settles from the CBN's official closing rate on 31 Dec, read at 4:00 PM WAT.</p>
+  <div class="tag">Direction C · The crowd — probability shown as people, moving</div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');x.scale(2,2);
+const W=1440,H=900,N=520,YES=.63;
+const yesC={x:260,y:640},noC={x:850,y:640};
+const dots=[...Array(N)].map((_,i)=>({x:Math.random()*W*.75,y:300+Math.random()*560,vx:0,vy:0,yes:i<N*YES,r:2+Math.random()*2.4}));
+let t=0;
+function tick(){x.clearRect(0,0,W,H);t+=.01;
+  for(const d of dots){const g=d.yes?yesC:noC;
+    // spring toward own side's cluster, with a soft swirl
+    const dx=g.x-d.x,dy=g.y-d.y;d.vx+=dx*.0004+Math.sin(t+d.y*.02)*.03;d.vy+=dy*.0004+Math.cos(t+d.x*.02)*.03;
+    d.vx*=.94;d.vy*=.94;d.x+=d.vx;d.y+=d.vy;}
+  // keep dots apart
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=dots[i],b=dots[j],dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;if(q<230&&q>0){const f=(230-q)/230*.6,m=Math.sqrt(q);a.x-=dx/m*f;a.y-=dy/m*f;b.x+=dx/m*f;b.y+=dy/m*f}}
+  for(const d of dots){x.beginPath();x.arc(d.x,d.y,d.r,0,6.283);x.fillStyle=d.yes?'#0E6B66':'#B8502F';x.fill()}
+  requestAnimationFrame(tick)}
+tick();
+// a trader changes their mind every so often
+setInterval(()=>{const d=dots[Math.floor(Math.random()*N)];d.yes=!d.yes},700);
+</script>
+</body>
+</html>

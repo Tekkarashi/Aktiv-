@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Danfo scoreboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--danfo:#F4B400;--ink:#121110;--chalk:#FFFDF6;--flag:#D93A26;}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--danfo);color:var(--ink);font-family:"Familjen Grotesk",sans-serif;overflow:hidden}
+  .frame{position:relative;width:1440px;height:900px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px 48px}
+  .mark{font-family:"Big Shoulders Display";font-weight:900;font-size:34px;text-transform:uppercase;letter-spacing:.01em}
+  .mark small{font:500 10px "JetBrains Mono";letter-spacing:.14em;margin-left:10px;opacity:.6}
+  nav{display:flex;gap:8px}nav span{padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  nav span.on{background:var(--ink);color:var(--danfo)}
+  .stripe{height:14px;background:var(--ink)}.stripe+.stripe{margin-top:8px}
+  .ticker{display:flex;gap:48px;white-space:nowrap;padding:12px 0;font:500 13px "JetBrains Mono";animation:tk 40s linear infinite}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  main{display:grid;grid-template-columns:1fr 420px;gap:48px;padding:40px 48px}
+  .q{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+  h1{font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.02em;margin-top:12px;max-width:820px}
+  .board{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:36px;gap:24px}
+  .team{font-family:"Big Shoulders Display";font-weight:900;text-transform:uppercase}
+  .team .lbl{font-size:30px;letter-spacing:.02em}
+  .odo{display:flex;font-size:230px;line-height:.8;height:184px;overflow:hidden}
+  .digit{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .digit span{height:184px;display:block}
+  .no{opacity:.38;text-align:right}.no .odo{justify-content:flex-end}
+  .dash{font-family:"Big Shoulders Display";font-weight:900;font-size:120px;padding-bottom:20px}
+  .meta{display:flex;gap:24px;margin-top:28px;font-size:14px;font-weight:500}
+  .meta b{font-weight:700}
+  .sticker{background:var(--chalk);border-radius:22px;padding:24px;box-shadow:0 2px 0 var(--ink),0 0 0 2px var(--ink);transform:rotate(-1.2deg)}
+  .sticker h3{font-family:"Big Shoulders Display";font-weight:900;font-size:28px;text-transform:uppercase}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;margin-top:16px;overflow:hidden}
+  .seg div{padding:12px;text-align:center;font-weight:700}.seg .on{background:var(--ink);color:var(--danfo)}
+  .big{font-family:"Big Shoulders Display";font-weight:900;font-size:64px;margin-top:16px;line-height:1}
+  .line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:2px dotted rgba(18,17,16,.25);font-size:14px}
+  .win{margin-top:14px;background:var(--danfo);border-radius:14px;padding:14px;font-weight:600}
+  .win b{display:block;font-family:"Big Shoulders Display";font-size:40px;font-weight:900}
+  button{margin-top:14px;width:100%;height:56px;border-radius:999px;border:0;background:var(--ink);color:var(--danfo);font:700 16px "Familjen Grotesk"}
+  .rule{margin-top:28px;max-width:760px;font-size:14px;line-height:1.55;border-left:4px solid var(--ink);padding-left:14px}
+  .tag{position:absolute;left:48px;bottom:24px;font:500 11px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div class="mark">Shebi<small>WORKING NAME</small></div>
+    <nav><span class="on">Markets</span><span>Portfolio</span><span>How it settles</span><span>₦24,600</span></nav>
+  </header>
+  <div class="stripe"></div><div class="stripe"></div>
+  <div style="overflow:hidden"><div class="ticker" id="tk"></div></div>
+  <main>
+    <section>
+      <div class="q">Economics · closes Thu 31 Dec, 4 PM</div>
+      <h1>Will the naira close stronger than ₦1,450 to the dollar on 31 December?</h1>
+      <div class="board">
+        <div class="team"><div class="lbl">Yes</div><div class="odo" id="yes"></div></div>
+        <div class="dash">–</div>
+        <div class="team no"><div class="lbl">No</div><div class="odo" id="no"></div></div>
+      </div>
+      <div class="meta"><span><b>₦48.2M</b> traded</span><span><b>6,104</b> people have a view</span><span><b>+4</b> since the CBN auction</span></div>
+      <p class="rule">Settles from the CBN's official closing rate on 31 Dec, read at 4:00 PM WAT. Below ₦1,450/$ is YES.</p>
+    </section>
+    <aside class="sticker">
+      <h3>Call it</h3>
+      <div class="seg"><div class="on">YES ₦63</div><div>NO ₦39</div></div>
+      <div class="big">₦5,000</div>
+      <div class="line"><span>Shares (₦63 each)</span><span>79</span></div>
+      <div class="line"><span>Spread</span><span>₦2</span></div>
+      <div class="win">If you're right<b>₦7,900</b></div>
+      <button>Buy 79 YES</button>
+    </aside>
+  </main>
+  <div class="tag">Direction B · Danfo scoreboard — the odds read like a live score, in the colours of a Lagos bus</div>
+</div>
+<script>
+const tk=document.getElementById('tk');
+const items=['BTC ABOVE $120K BY JAN 1 · YES ₦41','ARSENAL BEAT MAN UTD · YES ₦58','LAGOS RAIN ON NEW YEAR\'S EVE · YES ₦12','DETTY DECEMBER: 3+ STADIUM SHOWS · YES ₦77','FUEL ABOVE ₦1,100/L IN JAN · YES ₦34'];
+tk.innerHTML=[...items,...items].map(s=>`<span>${s}</span>`).join('');
+function odo(el,val){el.innerHTML='';String(val).padStart(2,'0').split('').forEach(d=>{
+  const col=document.createElement('div');col.className='digit';col.innerHTML=[...Array(10).keys()].map(n=>`<span>${n}</span>`).join('');
+  el.appendChild(col);requestAnimationFrame(()=>col.style.transform=`translateY(${-d*184}px)`)})}
+function set(y){const cols=document.querySelectorAll('#yes .digit');const s=String(y).padStart(2,'0');cols.forEach((c,i)=>c.style.transform=`translateY(${-s[i]*184}px)`);
+  const n=String(102-y).padStart(2,'0');document.querySelectorAll('#no .digit').forEach((c,i)=>c.style.transform=`translateY(${-n[i]*184}px)`)}
+odo(document.getElementById('yes'),0);odo(document.getElementById('no'),0);
+setTimeout(()=>set(63),300);
+const seq=[64,63,61,63,66,63];let k=0;setInterval(()=>set(seq[k++%seq.length]),2600);
+</script>
+</body>
+</html>

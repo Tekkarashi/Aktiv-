@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ───────────── Aktiv!: Night Danfo ─────────────
+   A Lagos bus at night: black body, one yellow light. Yellow is the brand and its accents (the main
+   action, the line, payouts, live markers, a settled result) and never marks a side: Yes and No are
+   always the same neutral. Depth comes from three surface steps, never from outlines.
+   Mirrored for TypeScript in lib/tokens.ts; tests/tokens.test.ts keeps the two in sync. */
+@theme {
+  --color-night: #0A0A09;      /* page */
+  --color-card: #141412;       /* cards */
+  --color-raised: #1E1E1B;     /* inputs, chips, quiet buttons */
+  --color-lift: #282824;       /* hover on raised */
+  --color-chalk: #F4F2EA;      /* text */
+  --color-danfo: #FFD21F;      /* the one colour */
+  --color-danfo-deep: #EDBF00; /* pressed yellow */
+  --color-ink: #0A0A09;        /* text on yellow */
+  --color-loss: #FF6B5E;       /* risk and losses only */
+
+  --font-sans: var(--font-tiktok), system-ui, sans-serif;
+
+  /* Tekkarashi frame (the process page) */
+  --color-safaa: #F5F0E8;
+  --color-qarar: #141210;
+  --color-uns: #C07B58;
+  --color-uns-deep: #9A5A3B;
+  --color-balagha: #8B6F4E;
+  --font-cabinet: var(--font-cabinet-grotesk), system-ui, sans-serif;
+  --font-switzer: var(--font-switzer-sans), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+.tnum { font-variant-numeric: tabular-nums; }
+/* Scoreboard numerals: the same family, condensed on its width axis */
+.score { font-stretch: 76%; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: .86; }
+.mute { color: color-mix(in oklab, var(--color-chalk) 62%, transparent); }
+.faint { color: color-mix(in oklab, var(--color-chalk) 56%, transparent); }
+/* The case-study page loads its own faces; re-resolve the theme vars where they exist */
+.tk { --font-cabinet: var(--font-cabinet-grotesk), system-ui, sans-serif; --font-switzer: var(--font-switzer-sans), system-ui, sans-serif; }
+
+/* Cards: a flat surface with one top highlight, the way light falls on a bus panel */
+/* Round 6: a machined edge (a top highlight and a hairline all round) and a soft drop, so cards sit on
+   the page instead of being cut out of it. Shadows are near-black, tinted to the night background. */
+.card {
+  background: var(--color-card); border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), inset 0 0 0 1px rgb(255 255 255 / .035), 0 1px 2px rgb(5 5 4 / .4), 0 18px 40px -22px rgb(5 5 4 / .7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift { transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out); }
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), inset 0 0 0 1px rgb(255 255 255 / .07), 0 1px 2px rgb(5 5 4 / .4), 0 28px 56px -24px rgb(5 5 4 / .85);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .card-lift:hover { transform: none; } }
+
+/* Press feedback on anything you can press */
+.press { transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease; }
+.press:active { transform: scale(.97); }
+
+/* The Danfo double stripe: the line every question draws */
+.stripe {
+  background:
+    linear-gradient(var(--s, var(--color-ink)), var(--s, var(--color-ink))) top / 100% 36% no-repeat,
+    linear-gradient(var(--s, var(--color-ink)), var(--s, var(--color-ink))) bottom / 100% 36% no-repeat;
+}
+
+/* Keyboard focus */
+:focus-visible { outline: 2px solid var(--color-danfo); outline-offset: 3px; border-radius: 10px; }
+.on-yellow :focus-visible, .on-yellow:focus-visible { outline-color: var(--color-ink); }
+
+/* Text fields: one surface and exactly one focus ring. Put .field on the frame (or on a bare input);
+   the frame draws the ring, inset so it never shifts layout, and the input inside never draws its own.
+   Round 5: the global outline above isn't layered, so it used to beat Tailwind's outline-none and
+   every input showed two rings. data-invalid turns the ring to the risk colour. */
+.field {
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+  transition: box-shadow 160ms var(--ease-out), background-color 160ms ease;
+  caret-color: var(--color-danfo);
+}
+@media (hover: hover) { .field:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); } }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--color-danfo); }
+.field[data-invalid="true"] { box-shadow: inset 0 0 0 2px var(--color-loss); }
+.field input, input.field { outline: none; background: transparent; }
+.field input:focus-visible, input.field:focus-visible { outline: none; }
+input.field { background: var(--color-raised); }
+.field ::selection, input.field::selection { background: rgb(255 210 31 / .32); color: var(--color-chalk); }
+.field input::placeholder, input.field::placeholder { color: color-mix(in oklab, var(--color-chalk) 40%, transparent); }
+
+/* "New" marker: a fresh row arrives with a warm wash that fades, so the eye finds it once and moves on */
+@keyframes aktiv-fresh { from { background-color: rgb(255 210 31 / .11); } to { background-color: transparent; } }
+.fresh { animation: aktiv-fresh 2.6s var(--ease-out) both; }
+
+/* Live pulse for the hourly market only (real state, not decoration) */
+@keyframes aktiv-live { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
+.live-dot { animation: aktiv-live 1.6s ease-in-out infinite; }
+
+/* Entry: one orchestrated reveal per page */
+@keyframes aktiv-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.enter { animation: aktiv-in .6s var(--ease-out) both; }
+
+/* Grain for the Tekkarashi frame */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── View transitions: the card you tap becomes the page you land on ── */
+::view-transition-group(.morph) { animation-duration: 440ms; animation-timing-function: var(--ease-drawer); }
+::view-transition-image-pair(.morph) { animation-name: aktiv-via-blur; }
+@keyframes aktiv-via-blur { 40% { filter: blur(2px); } }
+::view-transition-old(.page-out) { animation: 160ms var(--ease-out) both aktiv-fade reverse; }
+::view-transition-new(.page-in) { animation: 320ms var(--ease-out) 100ms both aktiv-fade; }
+@keyframes aktiv-fade { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes aktiv-draw { to { stroke-dashoffset: 0; } }
+
+/* NumberFlow: the % and ₦ sit smaller than the digits, like a scoreboard's units */
+.score::part(suffix) { font-size: .46em; letter-spacing: 0; margin-left: .04em; font-weight: 600; vertical-align: .9em; }
+
+/* Round 3: the feature's progress bar */
+@keyframes aktiv-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aktiv-drift { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.aktiv-drift { animation: aktiv-drift 9s linear both; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .aktiv-drift { animation: none; transform: scale(1.02); } }
+
+/* ─── Case study motion (round 3) ─── */
+/* Intro: the "!" drops like a bus indicator, then the page wipes up. Pure CSS, once per visit. */
+.tk-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--color-qarar); pointer-events: none;
+  animation: tk-intro-out .75s cubic-bezier(.76,0,.24,1) 1s both; }
+.tk-intro-word { color: var(--color-safaa); font-weight: 800; font-size: clamp(64px, 12vw, 160px); letter-spacing: -.04em; line-height: 1;
+  animation: tk-word-in .7s cubic-bezier(.16,1,.3,1) both; }
+.tk-intro-bang { display: inline-block; color: var(--color-danfo); animation: tk-bang .75s cubic-bezier(.34,1.56,.64,1) .3s both; }
+@keyframes tk-intro-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes tk-word-in { from { opacity: 0; transform: translateY(30px); filter: blur(8px); } }
+@keyframes tk-bang { from { opacity: 0; transform: translateY(-120%) rotate(-12deg); } }
+.tk-seen .tk-intro { display: none; }
+
+/* Headline words rise out of a mask, one after another */
+.rise-m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.rise { display: inline-block; animation: tk-rise .95s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(1.15s + var(--i, 0) * 55ms); }
+.tk-seen .rise { animation-delay: calc(.1s + var(--i, 0) * 45ms); }
+@keyframes tk-rise { from { transform: translateY(110%) rotate(5deg); } }
+.late { animation: tk-late .9s cubic-bezier(.16,1,.3,1) 1.35s both; }
+.tk-seen .late { animation-delay: .35s; }
+@keyframes tk-late { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-intro { display: none; }
+  .rise, .late { animation: none; }
+}
+
+/* Hero demo: the cursor idles with a slow bob; the button it hovers and presses responds like a real one */
+.tk-bob { animation: tk-bob 3.2s ease-in-out infinite; }
+@keyframes tk-bob { 50% { transform: translate(2px, -4px); } }
+a[data-demo] { transition: transform 160ms cubic-bezier(.23,1,.32,1), background-color 160ms ease; }
+a[data-demo="hover"] { background-color: rgb(255 255 255 / .16); transform: scale(1.02); }
+a[data-demo="press"] { background-color: rgb(255 255 255 / .2); transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .tk-bob { animation: none; } }
+.tk-float { animation: tk-float 5s ease-in-out infinite; }
+@keyframes tk-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .tk-float { animation: none; } }
+
+/* Round 7, speed: Discover has 30 cards and about 4,000 elements, and most of the main-thread time on a phone
+   was style and layout for cards nobody can see yet. Off-screen cards now skip that work until they're near
+   the viewport; the browser remembers each card's real size once it has drawn it, so nothing jumps. */
+.cv-card { content-visibility: auto; contain-intrinsic-size: auto 600px; overflow-clip-margin: 56px; } /* the margin keeps the card shadow and hover lift from being clipped */
