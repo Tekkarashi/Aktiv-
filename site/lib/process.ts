@@ -1,10 +1,11 @@
 // Content for the process page. Lighthouse numbers come from real runs; JSON reports are in process/audit.
 
 export const lighthouse = {
-  signal: { performance: 32, accessibility: 86, bestPractices: 79, seo: 100, lcp: "10.1 s", tbt: "3,410 ms", weight: "2.7 MB" },
-  // Round 7 speed pass (17 Dec): median of eight runs of the production build, same machine as the Signal runs,
-  // served from this PC. Reports: process/audit/lh-r7d-*.json. Before the pass: 51 / 5.2 s / 2,880 ms / 775 KB.
-  aktiv: { performance: 55, perfRange: "53–56", accessibility: 100, bestPractices: 100, seo: 100, lcp: "4.5 s", tbt: "2,420 ms", weight: "646 KB" },
+  // 17 Dec, both sites live: Lighthouse 12 mobile, run from the same PC on the same connection, five runs each,
+  // medians. Signal https://signal.markets/, Aktiv! https://aktiv-two.vercel.app/app. Both servers answered in about
+  // 140 ms. Reports: process/audit/live-17dec-*.json. (Earlier rounds tested Aktiv! served from this PC.)
+  signal: { performance: 31, perfRange: "30–32", accessibility: 86, bestPractices: 79, seo: 100, lcp: "11.6 s", tbt: "3,630 ms", weight: "2,367 KB", thirdParty: "743 KB", thirdPartyBlocking: "2.7 s", images: "1.2 MB" },
+  aktiv: { performance: 57, perfRange: "53–61", accessibility: 100, bestPractices: 100, seo: 100, lcp: "4.0 s", tbt: "2,570 ms", weight: "644 KB", images: "96 KB" },
 };
 
 // The calls that shaped Aktiv!, all mine. The log opens on these; the rest are one tap away.
@@ -61,6 +62,7 @@ export const decisions: Decision[] = [
   { n: 46, when: "Round 7", by: "Me", what: "Grade the whole thing as a judge would, then fix what the grading found: accessibility a stricter checker caught, money protections that rarely showed, speed, and no test suite in the repo.", why: "Lighthouse said 100 for accessibility; axe found 63 problems across four pages. A score isn't the same as checking." },
   { n: 47, when: "Round 7", by: "My agents, on my brief", what: "Fixes: card answers read the same to screen readers as on screen, sign-in has one main region, the audit text passes contrast. Three niche long shots are thinner markets, so the price-impact warning shows at ₦5,000 on a ₦24,600 wallet. The ticket adds \"If you sell straight back\" and says so when the ₦2 spread eats over 10%. Off-screen cards skip layout and numbers paint as text until they first change. 28 end-to-end checks (Playwright, with axe on seven pages) now live in the repo.", why: "Discover went from 51 to 55 and its largest paint from 5.2 s to 4.5 s. Buy ₦1,000 of a 9% long shot and selling straight back returns about ₦763; nobody said so before." },
   { n: 48, when: "Round 7", by: "Me", what: "Cut this page from 26 screens to 16: a short version up top, the three findings that cost money in full and the rest on a tap, rounds two and three as one story, no section that repeats the audit, and this log opening on my ten calls.", why: "A founder reads the top and the results. The detail stays one tap away." },
+  { n: 49, when: "Round 7", by: "Me", what: "Stop calling the speed numbers a win. Measure both sites live, on the same connection, and lead with accessibility, which design decides.", why: "Signal is a live business: about 2.7 s of its blocking time is marketing and analytics tools a prototype doesn't carry. Claiming that as my win would be unfair." },
 ];
 
 /*
@@ -96,9 +98,9 @@ export const findings: Finding[] = [
     d: "A campaign banner fills the first phone screen, and the first market's Yes and No sit below the fold. The trade sheet puts a promo between the numbers and the button too.",
     fix: "No promos above markets or inside the ticket. A phone's first screen shows a market with its Yes and No." },
   { n: 9, sev: "M", img: "lab", t: "Slow on phones",
-    d: "Lighthouse on phone settings: the main content takes 10.1 s to appear, the page can't respond for 3.4 s while scripts run, and it downloads 2.7 MB.",
-    fix: "The same test on Aktiv! is in the results below. Different products (Signal is live, with real data and a campaign), so it shows what the front end allows, not a race." },
+    d: "Lighthouse on phone settings (median of five, 17 Dec): the main content takes 11.6 s to appear, the page can't respond for 3.6 s while scripts run, and it downloads 2.3 MB. About 2.7 s of that wait is marketing and analytics tools.",
+    fix: "The same test on both live sites is in the results below. Aktiv! carries no third-party tools and 96 KB of images. Signal is a live business and Aktiv! a prototype, so it shows what the front end allows, not a race." },
   { n: 10, sev: "M", img: "lab", t: "Gaps for screen readers and thumbs",
     d: "No main heading on the home page (still none on 17 Dec), 26 buttons too small or too close for a thumb, 9 text colours too faint, 4 links with no name for screen readers.",
-    fix: "One main heading per page, 44 px tap targets, every control named. Lighthouse accessibility scored 100 on every run." },
+    fix: "One main heading per page, 44 px tap targets, every control named. Lighthouse accessibility scores 100, and the stricter axe check finds nothing on seven pages." },
 ];

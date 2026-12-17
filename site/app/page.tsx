@@ -111,22 +111,27 @@ export default function Process() {
             </Reveal>
             <Reveal delay={0.1} className="h-full">
               <div className="flex h-full flex-col rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10">
-                <h3 className="font-cabinet text-[22px] font-bold">Against Signal, same test</h3>
-                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+                <h3 className="font-cabinet text-[22px] font-bold">What the design decides</h3>
+                <div className="mt-3 flex items-end gap-3">
+                  <span className="font-cabinet text-[44px] font-extrabold leading-none tabular-nums">{a.accessibility}</span>
+                  <span className="pb-1 text-[14px] leading-tight text-qarar/75">accessibility<br />Signal {sg.accessibility}</span>
+                </div>
+                <p className="mt-2 text-[14px] leading-snug text-qarar/80">Contrast, labels and tap sizes are design choices, so this is the fair comparison.</p>
+                <dl className="mt-4 grid grid-cols-2 gap-x-4 border-t border-qarar/10 pt-3">
                   {[
-                    ["Performance", `${a.performance}`, `${sg.performance}`],
-                    ["Accessibility", `${a.accessibility}`, `${sg.accessibility}`],
+                    ["Speed score", `${a.performance}`, `${sg.performance}`],
                     ["First big paint", a.lcp, sg.lcp],
-                    ["Page weight", a.weight, sg.weight],
                   ].map(([k, v, s]) => (
                     <div key={k}>
                       <dt className="text-[13px] text-qarar/70">{k}</dt>
-                      <dd className="font-cabinet text-[28px] font-extrabold leading-none tabular-nums">{v}</dd>
+                      <dd className="font-cabinet text-[24px] font-extrabold leading-none tabular-nums">{v}</dd>
                       <dd className="mt-1 text-[13px] text-qarar/70">Signal {s}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-auto pt-4 text-[13px] text-qarar/70">Lighthouse, mobile, home pages. How it was run is under the results.</p>
+                <p className="mt-auto pt-4 text-[13px] leading-snug text-qarar/70">
+                  Both live, same test, same connection. Signal also runs marketing and analytics tools a prototype doesn&apos;t, so read speed as what a prototype allows, not a win.
+                </p>
               </div>
             </Reveal>
           </div>
@@ -387,7 +392,7 @@ export default function Process() {
         <section className={`${S} py-20`}>
           <Reveal>
             <h2 className="mt-3 max-w-[820px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              The same test, run on both.
+              The same test, on both live sites.
             </h2>
           </Reveal>
           <Reveal>
@@ -408,20 +413,18 @@ export default function Process() {
                   { k: "SEO", s: sg.seo, a: a.seo },
                   { k: "Largest contentful paint", s: parseFloat(sg.lcp), a: parseFloat(a.lcp), unit: " s", dp: 1, lower: true },
                   { k: "Total blocking time", s: parseFloat(sg.tbt.replace(/,/g, "")), a: parseFloat(a.tbt.replace(/,/g, "")), unit: " ms", lower: true },
-                  { k: "Page weight", s: 2747, a: parseFloat(a.weight), unit: " KB", lower: true },
+                  { k: "Page weight", s: parseFloat(sg.weight.replace(/,/g, "")), a: parseFloat(a.weight.replace(/,/g, "")), unit: " KB", lower: true },
                 ]} />
               </table>
             </div>
             <p className="mt-3 text-[13px] text-qarar/70">
-              Lighthouse 12, mobile preset, same machine. Signal: one run of signal.markets on 16 Dec 2026. Aktiv!: median of eight
-              runs of the current production build on 17 Dec, served from this PC, so it skips the real network trip Signal makes (Lighthouse
-              slows both down the same way, but a deployed run is the fairer test). Accessibility, best practices and SEO were 100, and axe finds nothing on seven pages.
-              Each round cost some speed: Discover scored 59 in round two, 54 in round three and 51 with thirty markets, photos and takes. A speed
-              pass brought it back to 55: cards off screen skip layout, and numbers paint as plain text until they first change. The closest row
-              to Signal is still the time the page can&apos;t respond while scripts run (2.4 s against 3.4 s). The market page: Signal 29 / 96 / 79 / 100,
-              Aktiv! 58 (median of five) / 100 / 100 / 100.
-              Signal is a live product with real data, sign-in, analytics and a campaign running; Aktiv! is a prototype with demo data.
-              So this shows what the design and front end allow, not a like-for-like race.
+              Lighthouse 12, mobile preset, 17 Dec 2026. Both sites live, tested from the same PC on the same connection, five runs each; the
+              table shows the medians (Aktiv! speed ranged {a.perfRange}, Signal {sg.perfRange}). Both servers answered in about 140 ms.
+              What this doesn&apos;t settle: Signal is a live business. Its home page loads {sg.thirdParty} of marketing and analytics tools
+              (Google Tag Manager, MoEngage, Clarity, Snapchat, X and YouTube), and they account for about {sg.thirdPartyBlocking} of its blocking
+              time. Aktiv! has none. Its images, {sg.images} against {a.images}, are a front-end choice. Accessibility is the fairest row: it comes
+              from design decisions, and axe also finds nothing on seven Aktiv! pages. So this shows what the design and front end allow, not a
+              like-for-like race.
             </p>
           </Reveal>
         </section>
