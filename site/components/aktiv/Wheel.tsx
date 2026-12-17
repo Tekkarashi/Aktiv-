@@ -79,6 +79,7 @@ export function WheelColumn({
         const k: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, PageUp: -5, PageDown: 5, Home: -1e4, End: 1e4 };
         if (k[e.key] !== undefined) { e.preventDefault(); step(k[e.key]); }
       }}
+      data-lenis-prevent
       className="relative snap-y snap-mandatory overflow-y-scroll overscroll-contain rounded-xl [scrollbar-width:none] [perspective:600px] focus-visible:outline-offset-[-2px] [&::-webkit-scrollbar]:hidden"
       style={{ height: ITEM * VISIBLE, width, paddingBlock: ITEM * 2, maskImage: "linear-gradient(transparent, #000 30%, #000 70%, transparent)" }}
     >

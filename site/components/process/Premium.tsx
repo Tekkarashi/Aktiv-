@@ -4,32 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import Lenis from "lenis";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * Smooth scroll for the case study only (never the product): the wheel is eased with a lerp of 0.1,
- * so long pages glide instead of stepping. Native scroll stays underneath, so keyboard, find-in-page,
- * anchors and the scroll-linked motion all keep working. Off for reduced motion and for touch, where
- * the phone's own momentum is already right.
- */
-export function SmoothScroll() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, autoRaf: true, anchors: { offset: -84 } });
-    return () => lenis.destroy();
-  }, []);
-  return null;
-}
+export { SmoothScroll } from "@/lib/smooth";
 
 /**
  * Every section opens the same way: a centred headline whose words rise into place one after another
  * as it comes into view, then one centred paragraph. Screen readers get the sentence whole.
  */
+// Sub-line colour per section colour. On Uns, Qarar at 90% keeps body text above 4.5:1; on Balagha only
+// large text passes, so its sub-line is set large and bold.
+const SUB = { light: "text-qarar/80", dark: "text-safaa/80", uns: "text-qarar/90", balagha: "text-safaa text-[19px] font-bold" } as const;
+
 export function Heading({ text, sub, tone = "light", as = "h2", className = "" }: {
-  text: string; sub?: React.ReactNode; tone?: "light" | "dark"; as?: "h2" | "h3"; className?: string;
+  text: string; sub?: React.ReactNode; tone?: "light" | "dark" | "uns" | "balagha"; as?: "h2" | "h3"; className?: string;
 }) {
   const reduce = useReducedMotion();
   const H = as === "h2" ? motion.h2 : motion.h3;
@@ -52,7 +42,7 @@ export function Heading({ text, sub, tone = "light", as = "h2", className = "" }
         ))}
       </H>
       {sub && (
-        <motion.p className={`mt-5 max-w-[660px] text-pretty text-[17px] leading-relaxed ${tone === "dark" ? "text-safaa/80" : "text-qarar/80"}`}
+        <motion.p className={`mt-5 max-w-[660px] text-pretty text-[17px] leading-relaxed ${SUB[tone]}`}
           initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -18% 0px" }}
           transition={{ duration: 0.8, ease: EASE, delay: Math.min(0.5, words.length * 0.04) }}>
           {sub}

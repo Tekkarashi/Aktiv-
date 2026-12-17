@@ -41,7 +41,7 @@ export default function Process() {
         <span className="tk-intro-word font-cabinet">Aktiv<span className="tk-intro-bang">!</span></span>
       </div>
 
-      <SmoothScroll />
+      <SmoothScroll offset={84} />
       <CaseNav links={[["research", "Research"], ["audit", "Audit"], ["directions", "Directions"], ["rounds", "Rounds"], ["system", "System"], ["decisions", "Decisions"]]} />
 
       <main>
@@ -124,10 +124,10 @@ export default function Process() {
         </section>
 
         {/* Brief */}
-        <section className="relative bg-qarar py-24 text-safaa">
-          <Slope className="bg-qarar" />
+        <section className="relative bg-balagha py-24 text-safaa">
+          <Slope className="bg-balagha" />
           <div className={S}>
-            <Heading tone="dark" text="What Michael asked for" />
+            <Heading tone="balagha" text="What Michael asked for" />
             <Reveal>
               <blockquote className="mx-auto mt-8 max-w-[760px] text-balance text-center font-cabinet text-[24px] font-bold leading-snug sm:text-[28px]">
                 &ldquo;Design a prediction market with a few pages, and send a link with the design, the decisions and the whole
@@ -141,7 +141,7 @@ export default function Process() {
                 ["It has to be ours.", "Busha already runs Signal, so the bar is beating what exists, not matching it."],
               ].map(([h, b], i) => (
                 <Reveal key={h} delay={i * 0.06} className="h-full">
-                  <div className="h-full rounded-[24px] bg-white/[.06] p-6 ring-1 ring-white/10">
+                  <div className="h-full rounded-[24px] bg-qarar p-6 ring-1 ring-white/10">
                     <h3 className="font-cabinet text-[21px] font-bold">{h}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-safaa/75">{b}</p>
                   </div>
@@ -216,10 +216,10 @@ export default function Process() {
         </section>
 
         {/* Directions */}
-        <section id="directions" className="relative scroll-mt-20 py-24">
-          <Slope className="bg-safaa" />
+        <section id="directions" className="relative scroll-mt-20 bg-uns py-24">
+          <Slope className="bg-uns" />
           <div className={S}>
-          <Heading text="Three directions, one market, the same numbers."
+          <Heading tone="uns" text="Three directions, one market, the same numbers."
             sub="Each styleframe shows the same naira market with the same price and ticket, so the only thing being judged is the direction." />
           <DirectionsPick items={[
             { f: "a-security-print", h: "A. Security print", b: "Every share is a banknote that pays ₦100. A guilloché rosette fills to the chance.", v: "Premium and calm, but quiet for a product that lives on live sport and news." },
@@ -269,8 +269,8 @@ export default function Process() {
         </section>
 
         {/* System */}
-        <section id="system" className="relative scroll-mt-20 bg-paper py-24">
-          <Slope className="bg-paper" />
+        <section id="system" className="relative scroll-mt-20 py-24">
+          <Slope className="bg-safaa" />
           <div className={S}>
             <Heading text="Night Danfo: a black board, one yellow light, and the line." />
             <div className="mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -393,10 +393,10 @@ export default function Process() {
         </section>
 
         {/* Decision log */}
-        <section id="decisions" className="relative scroll-mt-20 bg-paper py-24">
-          <Slope className="bg-paper" />
+        <section id="decisions" className="relative scroll-mt-20 bg-uns py-24">
+          <Slope className="bg-uns" />
           <div className={S}>
-            <Heading text="The calls that shaped it." sub="Ten of my own calls, in order. Every decision is logged with its reason: mine, and the ones my agents made on my brief." />
+            <Heading tone="uns" text="The calls that shaped it." sub="Ten of my own calls, in order. Every decision is logged with its reason: mine, and the ones my agents made on my brief." />
             <DecisionLog decisions={decisions} keyCalls={keyCalls} />
             <Reveal>
               <div className="mt-12 grid gap-6 rounded-3xl bg-qarar p-6 text-safaa sm:p-8 md:grid-cols-2">
