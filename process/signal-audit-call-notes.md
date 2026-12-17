@@ -1,4 +1,4 @@
-# Signal audit: what to say on the call
+# Signal audit
 
 Plain notes for talking through the "Signal works…" section. Each finding was checked on 16 Dec and again on 17 Dec 2026.
 H = can cost someone money or trust. M = slows people down or confuses them.
