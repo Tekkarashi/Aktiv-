@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useDragControls, useReducedMotion } from "motion/react";
 import { X, Info } from "@phosphor-icons/react";
 import { bid, legKey, naira, quote, type Market, type Outcome, type Side } from "@/lib/markets";
 import { OutcomeMark } from "./Outcomes";
@@ -11,7 +11,7 @@ import { Naira, Pct } from "./Num";
 import { ShareCall } from "./Share";
 import { useLang } from "@/lib/i18n";
 import { amountHint, MAX_ORDER } from "@/lib/ticket";
-import { holdScroll } from "@/lib/smooth";
+import { holdScroll, scrollToHash } from "@/lib/smooth";
 
 const PRESETS = [500, 1000, 5000, 10000];
 
@@ -23,7 +23,7 @@ const PRESETS = [500, 1000, 5000, 10000];
  * 4. If your order moves the price more than 5%, it says so before you buy.
  * Round 2: browsing is open; only buying asks you to sign in (KYC gates the trade, not the look).
  */
-export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }: { m: Market; price: number; initialSide?: Side; bare?: boolean; outcome?: Outcome }) {
+export function Ticket({ m, price, initialSide = "yes", bare = false, outcome, onLeave }: { m: Market; price: number; initialSide?: Side; bare?: boolean; outcome?: Outcome; onLeave?: (e: React.MouseEvent<HTMLAnchorElement>) => void }) {
   const { buy, wallet, user } = useAktiv();
   const { t } = useLang();
   const [side, setSide] = useState<Side>(initialSide);
@@ -56,7 +56,7 @@ export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }:
   }
 
   return (
-    <section aria-labelledby={`${id}-h`} className={`relative overflow-hidden ${bare ? "" : "card p-5 sm:p-6"}`}>
+    <section aria-labelledby={`${id}-h`} className={`relative ${bare ? "" : "card overflow-hidden p-5 sm:p-6"}`}>
       <h2 id={`${id}-h`} className="text-[17px] font-semibold">{t("Call it")}</h2>
       {/* A bigger market: which answer this ticket is for. Picked from the list of answers. */}
       {outcome && (
@@ -66,7 +66,7 @@ export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }:
             <span className="mute block text-[12px]">{t("Your answer")}</span>
             <span className="block truncate text-[15px] font-semibold">{outcome.label}</span>
           </span>
-          <a href="#answers" className="mute inline-flex min-h-6 shrink-0 items-center text-[13px] font-medium underline-offset-4 hover:text-chalk hover:underline">{t("Change")}</a>
+          <a href="#answers" onClick={onLeave} className="mute inline-flex min-h-6 shrink-0 items-center text-[13px] font-medium underline-offset-4 hover:text-chalk hover:underline">{t("Change")}</a>
         </div>
       )}
 
@@ -176,6 +176,7 @@ export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }:
         )}
       </AnimatePresence>
 
+      <div className={bare ? "sticky bottom-0 z-10 -mx-5 bg-card px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-1 shadow-[0_-14px_20px_-6px_var(--color-card)]" : ""}>
       {user ? (
         <button onClick={onBuy} disabled={!q.shares || tooMuch}
           className="press on-yellow mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-danfo text-[16px] font-semibold text-ink hover:bg-[#ffda45] disabled:bg-raised disabled:text-chalk/45">
@@ -188,8 +189,9 @@ export function Ticket({ m, price, initialSide = "yes", bare = false, outcome }:
         </Link>
       )}
       <p className="faint mt-2.5 text-center text-[12.5px]">
-        {t("Sell any time before it closes.")} <a href="#settles" className="underline underline-offset-2 hover:text-chalk">{t("How this settles")}</a>
+        {t("Sell any time before it closes.")} <a href="#settles" onClick={onLeave} className="underline underline-offset-2 hover:text-chalk">{t("How this settles")}</a>
       </p>
+      </div>
 
       {/* Done: the ticket turns into a receipt */}
       <AnimatePresence>
@@ -236,6 +238,14 @@ function Row({ k, v }: { k: string; v: string }) {
 /** Phones: a sheet that rises from the bottom bar, drags down to close, and keeps the page behind it. */
 export function TicketSheet({ m, price, side, open, onClose, outcome }: { m: Market; price: number; side: Side; open: boolean; onClose: () => void; outcome?: Outcome }) {
   const { t } = useLang();
+  const drag = useDragControls();
+  // A link inside the sheet points at the page behind it: close the sheet, then scroll once the page is free.
+  const leave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const hash = e.currentTarget.hash;
+    onClose();
+    setTimeout(() => scrollToHash(hash), 300);
+  };
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -250,16 +260,25 @@ export function TicketSheet({ m, price, side, open, onClose, outcome }: { m: Mar
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("Call it")}>
           <motion.div className="absolute inset-0 bg-black/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          {/* Only the handle bar drags the sheet. A drag listener on the whole sheet claimed every
+              vertical swipe on a real phone, so the ticket could not scroll to its buy button. */}
           <motion.div
-            data-lenis-prevent
-            className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-[0_-20px_60px_rgb(0_0_0/.5)]"
+            className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-[28px] bg-card shadow-[0_-20px_60px_rgb(0_0_0/.5)]"
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%", transition: { duration: 0.22, ease: [0.32, 0.72, 0, 1] } }}
             transition={{ type: "spring", duration: 0.5, bounce: 0.08 }}
-            drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.6 }}
+            drag="y" dragListener={false} dragControls={drag} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.6 }}
             onDragEnd={(_, i) => { if (i.offset.y > 120 || i.velocity.y > 500) onClose(); }}
           >
-            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-white/20" aria-hidden />
-            <Ticket m={m} price={price} initialSide={side} bare outcome={outcome} />
+            <div onPointerDown={(e) => drag.start(e)} className="relative flex h-11 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing">
+              <div className="h-1.5 w-10 rounded-full bg-white/20" aria-hidden />
+              <button type="button" onClick={onClose} onPointerDown={(e) => e.stopPropagation()} aria-label={t("Close")}
+                className="press absolute right-3 top-1.5 grid h-11 w-11 place-items-center rounded-full text-chalk/70 hover:bg-raised hover:text-chalk">
+                <X size={20} weight="bold" aria-hidden />
+              </button>
+            </div>
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
+              <Ticket m={m} price={price} initialSide={side} bare outcome={outcome} onLeave={leave} />
+            </div>
           </motion.div>
         </div>
       )}

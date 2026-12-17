@@ -5,10 +5,19 @@ import Lenis from "lenis";
 
 /** The page's one Lenis instance, so a sheet or dialog can hold the page still while it's open. */
 let lenis: Lenis | null = null;
+let anchorOffset = 0;
 
 /** Hold the page behind a sheet or dialog (wheel and keys stop moving it), then let go. */
 export function holdScroll(on: boolean) {
   if (on) lenis?.stop(); else lenis?.start();
+}
+
+/** Scroll to a section (a "#id"), clearing the sticky bar. Used after a sheet closes, once the page can move again. */
+export function scrollToHash(hash: string) {
+  const el = hash ? document.querySelector<HTMLElement>(hash) : null;
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: -anchorOffset });
+  else el.scrollIntoView({ block: "start" });
 }
 
 /**
@@ -25,6 +34,7 @@ export function SmoothScroll({ offset = 0 }: { offset?: number }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const l = new Lenis({ lerp: 0.1, autoRaf: true, allowNestedScroll: true, stopInertiaOnNavigate: true, anchors: { offset: -offset } });
     lenis = l;
+    anchorOffset = offset;
     return () => { l.destroy(); if (lenis === l) lenis = null; };
   }, [offset]);
   return null;

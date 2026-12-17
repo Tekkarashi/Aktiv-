@@ -95,12 +95,15 @@ export default function Portfolio() {
               <div className="flex items-end gap-3 text-[13px]">
                 <Mark id={m.id} size={44} className="ring-[3px] ring-card" />
                 {/* Your side, in the same neutral chip either way */}
-                <span className="mb-1 rounded-full bg-white/[.09] px-2.5 py-1 font-semibold ring-1 ring-inset ring-white/10">
-                  {p.shares} {p.side === "yes" ? "Yes" : "No"}{o ? ` ${t("on")} ${o.label}` : ""}
+                {/* Chip and price wrap as whole pieces, so a long answer never squeezes them into a narrow column on a phone */}
+                <span className="mb-1 flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                  <span className="max-w-full rounded-full bg-white/[.09] px-2.5 py-1 font-semibold ring-1 ring-inset ring-white/10">
+                    {p.shares} {p.side === "yes" ? "Yes" : "No"}{o ? ` ${t("on")} ${o.label}` : ""}
+                  </span>
+                  <span className="mute whitespace-nowrap tnum">{t("at {avg}, now {now}", { avg: naira(p.avg, 2), now: naira(now) })}</span>
+                  {fresh.includes(p.id) && <NewTag />}
                 </span>
-                <span className="mute mb-1.5 tnum">{t("at {avg}, now {now}", { avg: naira(p.avg, 2), now: naira(now) })}</span>
-                {fresh.includes(p.id) && <NewTag className="mb-1.5" />}
-                <span className="mb-0.5 ml-auto"><ShareCall m={m} side={p.side} chance={p.side === "yes" ? prices[p.marketId] : 100 - prices[p.marketId]} variant="icon" outcome={o} /></span>
+                <span className="mb-0.5 shrink-0"><ShareCall m={m} side={p.side} chance={p.side === "yes" ? prices[p.marketId] : 100 - prices[p.marketId]} variant="icon" outcome={o} /></span>
               </div>
               <Link href={`/app/m/${m.id}`} className="mt-3 text-[17px] font-semibold leading-snug tracking-[-0.01em] hover:underline hover:underline-offset-4">
                 {question(lang, m)}

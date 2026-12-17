@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og/case.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0A0A09" };
+// The phone keyboard shrinks the page instead of covering it, so the trade sheet and its buy button stay above it.
+export const viewport: Viewport = { themeColor: "#0A0A09", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
