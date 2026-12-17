@@ -11,6 +11,7 @@ import { Naira, Pct } from "./Num";
 import { ShareCall } from "./Share";
 import { useLang } from "@/lib/i18n";
 import { amountHint, MAX_ORDER } from "@/lib/ticket";
+import { holdScroll } from "@/lib/smooth";
 
 const PRESETS = [500, 1000, 5000, 10000];
 
@@ -239,9 +240,10 @@ export function TicketSheet({ m, price, side, open, onClose, outcome }: { m: Mar
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    holdScroll(true);
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", esc);
-    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", esc); };
+    return () => { document.body.style.overflow = prev; holdScroll(false); window.removeEventListener("keydown", esc); };
   }, [open, onClose]);
   return (
     <AnimatePresence>
@@ -249,6 +251,7 @@ export function TicketSheet({ m, price, side, open, onClose, outcome }: { m: Mar
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("Call it")}>
           <motion.div className="absolute inset-0 bg-black/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
+            data-lenis-prevent
             className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-[0_-20px_60px_rgb(0_0_0/.5)]"
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%", transition: { duration: 0.22, ease: [0.32, 0.72, 0, 1] } }}
             transition={{ type: "spring", duration: 0.5, bounce: 0.08 }}

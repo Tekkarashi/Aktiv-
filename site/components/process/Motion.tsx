@@ -296,7 +296,7 @@ export function DirectionsPick({ items }: { items: { f: string; h: string; b: st
           : { opacity: dim, y: drop, scale: shrink, filter: gray, rotateY: left ? turnL : turnR, z: back, transformOrigin: left ? "100% 50%" : "0% 50%" };
         return (
           <motion.figure key={f} className="relative" style={style}>
-            <div className={`overflow-hidden rounded-2xl ring-1 ${picked ? "ring-2 ring-uns" : "ring-qarar/10"}`}>
+            <div className={`overflow-hidden rounded-2xl ring-1 ${picked ? "ring-2 ring-qarar" : "ring-qarar/10"}`}>
               <Image src={`/process/styleframes/${f}.jpg`} alt={`Styleframe ${h}`} width={800} height={500} className="h-auto w-full" />
             </div>
             {picked && (
@@ -307,8 +307,8 @@ export function DirectionsPick({ items }: { items: { f: string; h: string; b: st
             )}
             <figcaption className="mt-3">
               <h3 className="font-cabinet text-[20px] font-bold">{h}</h3>
-              <p className="mt-1 text-[15px] leading-snug text-qarar/80">{b}</p>
-              <p className={`mt-2 text-[14px] leading-snug ${picked ? "font-semibold text-uns-deep" : "text-qarar/70"}`}>{v}</p>
+              <p className="mt-1 text-[15px] leading-snug text-qarar/90">{b}</p>
+              <p className={`mt-2 text-[14px] leading-snug ${picked ? "font-bold text-qarar" : "text-qarar/90"}`}>{v}</p>
             </figcaption>
           </motion.figure>
         );
@@ -380,7 +380,7 @@ export function DecisionLog({ decisions, keyCalls }: { decisions: Decision[]; ke
   const list = all ? decisions.filter(t.test) : decisions.filter((d) => keyCalls.includes(d.n));
   return (
     <>
-      {all && <div role="tablist" aria-label="Who made the call" className="mt-8 inline-flex gap-1 rounded-full bg-qarar/[.06] p-1">
+      {all && <div role="tablist" aria-label="Who made the call" className="mt-8 inline-flex gap-1 rounded-full bg-safaa p-1">
         {tabs.map((x) => (
           <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => setTab(x.id)}
             className={`relative min-h-10 rounded-full px-4 text-[14px] font-semibold transition-colors ${tab === x.id ? "text-safaa" : "text-qarar/80 hover:text-qarar"}`}>
@@ -405,7 +405,7 @@ export function DecisionLog({ decisions, keyCalls }: { decisions: Decision[]; ke
         </AnimatePresence>
       </motion.ol>
       <button type="button" aria-expanded={all} aria-controls="decision-list" onClick={() => { setAll((v) => !v); setTab("all"); }}
-        className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-qarar px-6 font-semibold text-safaa transition-colors hover:bg-uns hover:text-qarar">
+        className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-qarar px-6 font-semibold text-safaa transition-colors hover:bg-safaa hover:text-qarar">
         {all ? `Back to the ${keyCalls.length} that shaped it` : `See all ${decisions.length} decisions`}
         <CaretDown aria-hidden size={16} weight="bold" className={`transition-transform duration-200 ${all ? "rotate-180" : ""}`} />
       </button>

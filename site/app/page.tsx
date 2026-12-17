@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Underline, Circle, Cursor, Label, Reveal } from "@/components/process/Marks";
-import { HeroCard, NumberDemo, LinesDemo, CrowdDemo, ProductFrame } from "@/components/process/Demos";
+import { HeroCard, NumberDemo, LinesDemo, CrowdDemo, ProductFrame, CallsChapter } from "@/components/process/Demos";
+import { Heading, Slope, SmoothScroll } from "@/components/process/Premium";
 import { decisions, findings, keyCalls, lighthouse } from "@/lib/process";
 import { cabinet, switzer } from "./tk-fonts";
 import { Lazy } from "@/components/process/Lazy";
@@ -40,6 +41,7 @@ export default function Process() {
         <span className="tk-intro-word font-cabinet">Aktiv<span className="tk-intro-bang">!</span></span>
       </div>
 
+      <SmoothScroll offset={84} />
       <CaseNav links={[["research", "Research"], ["audit", "Audit"], ["directions", "Directions"], ["rounds", "Rounds"], ["system", "System"], ["decisions", "Decisions"]]} />
 
       <main>
@@ -85,58 +87,32 @@ export default function Process() {
 
 
         {/* The short version: for a reader who stops here */}
-        <section id="short" className={`${S} scroll-mt-24 pb-20`}>
+        <section id="short" className={`${S} scroll-mt-24 pb-28 pt-8`}>
+          <Heading text="The short version."
+            sub={<>Signal, Busha&apos;s prediction market, works. But I found ten places where it costs people money or clarity. The worst three: the price on the button isn&apos;t the price you pay, ₦86 of every ₦1,000 goes unexplained, and long shots are sold harder than their odds. Three calls answer them.</>} />
+          <CallsChapter />
           <Reveal>
-            <h2 className="font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">The short version.</h2>
+            <div className="mt-4 grid gap-6 rounded-[28px] bg-white/60 p-6 ring-1 ring-qarar/10 sm:p-8 lg:grid-cols-[1.1fr_1fr_1fr_1.4fr] lg:items-end">
+              <div>
+                <div className="text-[14px] font-semibold text-qarar/75">Accessibility</div>
+                <div className="mt-1 flex items-baseline gap-3"><span className="font-cabinet text-[56px] font-extrabold leading-none tabular-nums">{a.accessibility}</span><span className="text-[14px] text-qarar/70">Signal {sg.accessibility}</span></div>
+              </div>
+              <div>
+                <div className="text-[14px] font-semibold text-qarar/75">Speed score</div>
+                <div className="mt-1 flex items-baseline gap-3"><span className="font-cabinet text-[36px] font-extrabold leading-none tabular-nums">{a.performance}</span><span className="text-[14px] text-qarar/70">Signal {sg.performance}</span></div>
+              </div>
+              <div>
+                <div className="text-[14px] font-semibold text-qarar/75">First big paint</div>
+                <div className="mt-1 flex items-baseline gap-3"><span className="font-cabinet text-[36px] font-extrabold leading-none tabular-nums">{a.lcp}</span><span className="text-[14px] text-qarar/70">Signal {sg.lcp}</span></div>
+              </div>
+              <p className="text-[13.5px] leading-snug text-qarar/75">
+                Contrast, labels and tap sizes are design choices, so accessibility is the fair comparison. Both sites live, same test, same connection.
+                Signal also runs marketing and analytics tools a prototype doesn&apos;t, so read speed as what a prototype allows, not a win.
+              </p>
+            </div>
           </Reveal>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            <Reveal className="h-full">
-              <div className="h-full rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10">
-                <h3 className="font-cabinet text-[22px] font-bold">The problem</h3>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-qarar/80">
-                  Signal, Busha&apos;s prediction market, works. But I found ten places where it costs people money or clarity. The worst three:
-                  the price on the button isn&apos;t the price you pay, ₦86 of every ₦1,000 goes unexplained, and long shots are sold harder than their odds.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.05} className="h-full">
-              <div className="h-full rounded-3xl bg-qarar p-6 text-safaa">
-                <h3 className="font-cabinet text-[22px] font-bold">Three calls that answer it</h3>
-                <ul className="mt-2 space-y-2.5 text-[15.5px] leading-relaxed text-safaa/85">
-                  <li><b className="text-safaa">Every naira has a row.</b> What your shares cost, what stays in your wallet, and what selling straight back returns.</li>
-                  <li><b className="text-safaa">Yes and No are equals.</b> A coloured side is a nudge, so neither side is ever coloured.</li>
-                  <li><b className="text-safaa">The Line.</b> Every market shows where reality is now against the line the question draws, not just what the crowd thinks.</li>
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl bg-white/50 p-6 ring-1 ring-qarar/10">
-                <h3 className="font-cabinet text-[22px] font-bold">What the design decides</h3>
-                <div className="mt-3 flex items-end gap-3">
-                  <span className="font-cabinet text-[44px] font-extrabold leading-none tabular-nums">{a.accessibility}</span>
-                  <span className="pb-1 text-[14px] leading-tight text-qarar/75">accessibility<br />Signal {sg.accessibility}</span>
-                </div>
-                <p className="mt-2 text-[14px] leading-snug text-qarar/80">Contrast, labels and tap sizes are design choices, so this is the fair comparison.</p>
-                <dl className="mt-4 grid grid-cols-2 gap-x-4 border-t border-qarar/10 pt-3">
-                  {[
-                    ["Speed score", `${a.performance}`, `${sg.performance}`],
-                    ["First big paint", a.lcp, sg.lcp],
-                  ].map(([k, v, s]) => (
-                    <div key={k}>
-                      <dt className="text-[13px] text-qarar/70">{k}</dt>
-                      <dd className="font-cabinet text-[24px] font-extrabold leading-none tabular-nums">{v}</dd>
-                      <dd className="mt-1 text-[13px] text-qarar/70">Signal {s}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-auto pt-4 text-[13px] leading-snug text-qarar/70">
-                  Both live, same test, same connection. Signal also runs marketing and analytics tools a prototype doesn&apos;t, so read speed as what a prototype allows, not a win.
-                </p>
-              </div>
-            </Reveal>
-          </div>
           <Reveal>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href="#audit" className="inline-flex min-h-12 items-center rounded-full px-6 font-semibold ring-1 ring-qarar/25 transition-colors hover:text-uns-deep hover:ring-uns">
                 Read the audit
               </a>
@@ -148,35 +124,40 @@ export default function Process() {
         </section>
 
         {/* Brief */}
-        <section className="bg-qarar py-20 text-safaa">
-          <div className={`${S} grid gap-10 lg:grid-cols-[1fr_1.2fr]`}>
+        <section className="relative bg-balagha py-24 text-safaa">
+          <Slope className="bg-balagha" />
+          <div className={S}>
+            <Heading tone="balagha" text="What Michael asked for" />
             <Reveal>
-              <h2 className="mt-3 font-cabinet text-[40px] font-extrabold leading-none tracking-[-0.03em] sm:text-[52px]">What Michael asked for</h2>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <blockquote className="border-l-2 border-uns pl-5 text-[20px] leading-relaxed">
-                Design a prediction market with a few pages, and send a link with the design, the decisions and the whole
-                process. Not pictures and text. Nothing generic, nothing that looks AI-made.
+              <blockquote className="mx-auto mt-8 max-w-[760px] text-balance text-center font-cabinet text-[24px] font-bold leading-snug sm:text-[28px]">
+                &ldquo;Design a prediction market with a few pages, and send a link with the design, the decisions and the whole
+                process. Not pictures and text. Nothing generic, nothing that looks AI-made.&rdquo;
               </blockquote>
-              <p className="mt-6 text-[16px] leading-relaxed text-safaa/80">How I read it:</p>
-              <ul className="mt-3 space-y-3 text-[16px] leading-relaxed text-safaa/90">
-                <li><span><b>It has to work.</b> Live prices, a real trade ticket, a portfolio, a settlement. Not static screens.</span></li>
-                <li><span><b>It has to be argued.</b> Each choice traces back to research, a measured gap or a stated preference, and every one is logged.</span></li>
-                <li><span><b>It has to be ours.</b> Busha already runs Signal, so the bar is beating what exists, not matching it.</span></li>
-              </ul>
             </Reveal>
+            <div className="mx-auto mt-12 grid max-w-[1000px] gap-3 md:grid-cols-3">
+              {[
+                ["It has to work.", "Live prices, a real trade ticket, a portfolio, a settlement. Not static screens."],
+                ["It has to be argued.", "Each choice traces back to research, a measured gap or a stated preference, and every one is logged."],
+                ["It has to be ours.", "Busha already runs Signal, so the bar is beating what exists, not matching it."],
+              ].map(([h, b], i) => (
+                <Reveal key={h} delay={i * 0.06} className="h-full">
+                  <div className="h-full rounded-[24px] bg-qarar p-6 ring-1 ring-white/10">
+                    <h3 className="font-cabinet text-[21px] font-bold">{h}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-safaa/75">{b}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* How I work */}
-        <section className={`${S} py-20`}>
-          <Reveal>
-            <h2 className="mt-3 max-w-[760px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              I make the calls. AI agents do the typing, and I check every screen.
-            </h2>
-          </Reveal>
+        <section className="relative py-24">
+          <Slope className="bg-safaa" />
+          <div className={S}>
+          <Heading text="I make the calls. AI agents do the typing, and I check every screen." />
           <Reveal delay={0.06}>
-            <p className="mt-5 max-w-[720px] text-[17px] leading-relaxed text-qarar/80">
+            <p className="mx-auto mt-5 max-w-[720px] text-center text-[17px] leading-relaxed text-qarar/80">
               I design by directing AI agents (Claude Code). I set the brief and the bar; my agents research, build and measure, and I check every screen.
               The research ran in a browser pane I watched, so I could steer it. Nothing was built until I picked a direction from styleframes,
               and every decision is logged at the bottom of this page: mine, and the ones my agents made on my brief.
@@ -197,15 +178,12 @@ export default function Process() {
               </Reveal>
             ))}
           </ol>
+          </div>
         </section>
 
         {/* Research */}
         <section id="research" className={`${S} scroll-mt-20 py-16`}>
-          <Reveal>
-            <h2 className="mt-3 max-w-[820px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              The whole category looks like a trading terminal.
-            </h2>
-          </Reveal>
+          <Heading text="The whole category looks like a trading terminal." />
           <Deck items={[
             ["signal-home", "Signal by Busha", "Dark, pink. ₦0 to ₦100 shares, the price is the chance. Licensed by the Lagos State Lottery and Gaming Authority."],
             ["polymarket-home", "Polymarket", "Dark, card grid, multi-line probability charts."],
@@ -222,17 +200,14 @@ export default function Process() {
         </section>
 
         {/* Audit */}
-        <section id="audit" className="scroll-mt-20 bg-qarar py-20 text-safaa">
+        <section id="audit" className="relative scroll-mt-20 bg-qarar py-24 text-safaa">
+          <Slope className="bg-qarar" />
           <div className={S}>
-            <Reveal>
-              <h2 className="mt-3 max-w-[860px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-                Signal works. Here&apos;s where it costs people money or clarity, and what Aktiv! does about each.
-              </h2>
-            </Reveal>
+            <Heading tone="dark" text="Signal works. Here's where it costs people money or clarity, and what Aktiv! does about each." />
             <AuditPinned findings={findings} />
             <p className="mt-4 text-[13px] text-safaa/70">H can cost someone money or trust. M slows people down or confuses them. Checked on 16 Dec 2026 and again on 17 Dec, logged out, on a phone-sized screen; the second check corrected finding 7. Lighthouse 12, single lab runs.</p>
             <Reveal>
-              <p className="mt-10 max-w-[760px] text-[16px] leading-relaxed text-safaa/85">
+              <p className="mx-auto mt-10 max-w-[760px] text-center text-[16px] leading-relaxed text-safaa/85">
                 What Signal does well, and Aktiv! keeps: rules that name the exact data source, login with the Busha
                 account (no second KYC), and a short trade sheet.
               </p>
@@ -241,39 +216,30 @@ export default function Process() {
         </section>
 
         {/* Directions */}
-        <section id="directions" className={`${S} scroll-mt-20 py-20`}>
-          <Reveal>
-            <h2 className="mt-3 max-w-[820px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              Three directions, one market, the same numbers.
-            </h2>
-            <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-qarar/80">
-              Each styleframe shows the same naira market with the same price and ticket, so the only thing being judged is the direction.
-            </p>
-          </Reveal>
+        <section id="directions" className="relative scroll-mt-20 bg-uns py-24">
+          <Slope className="bg-uns" />
+          <div className={S}>
+          <Heading tone="uns" text="Three directions, one market, the same numbers."
+            sub="Each styleframe shows the same naira market with the same price and ticket, so the only thing being judged is the direction." />
           <DirectionsPick items={[
             { f: "a-security-print", h: "A. Security print", b: "Every share is a banknote that pays ₦100. A guilloché rosette fills to the chance.", v: "Premium and calm, but quiet for a product that lives on live sport and news." },
             { f: "b-danfo-scoreboard", h: "B. Danfo scoreboard", b: "Lagos bus yellow and black. The odds read like a live score on rolling digits.", v: "Picked. Nobody in the category looks like it, and a score makes price and chance one number." },
             { f: "c-the-crowd", h: "C. The crowd", b: "The chance shown as people: every dot is ₦10,000 of conviction.", v: "The best moment of the three, so I kept it for one place: settlement." },
           ]} />
+          </div>
         </section>
 
         {/* Rounds two and three, as one story */}
-        <section id="rounds" className="scroll-mt-20 bg-qarar py-20 text-safaa">
+        <section id="rounds" className="relative scroll-mt-20 bg-qarar py-24 text-safaa">
+          <Slope className="bg-qarar" />
           <div className={S}>
-            <Reveal>
-              <h2 className="mt-3 max-w-[900px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-                The UX held up. The look had to earn it, twice.
-              </h2>
-              <p className="mt-5 max-w-[700px] text-[17px] leading-relaxed text-safaa/80">
-                After round one I sent my agents back to make it premium and to change the font, but only after research. After round two the hierarchy
-                was right and the page was bare: no pictures, a dashboard feel, and Yes painted yellow as if we wanted people to pick it.
-              </p>
-            </Reveal>
+            <Heading tone="dark" text="The UX held up. The look had to earn it, twice."
+              sub="After round one I sent my agents back to make it premium and to change the font, but only after research. After round two the hierarchy was right and the page was bare: no pictures, a dashboard feel, and Yes painted yellow as if we wanted people to pick it." />
             <Reveal>
               <div className="mt-10">
                 <BeforeAfter before="/process/round3/before.jpg" after="/process/round3/after.jpg" w={1600} h={1000}
                   beforeLabel="Round two" afterLabel="Round three" alt="Discover, first screen at 1440 pixels, round three" />
-                <p className="mt-3 text-[14px] text-safaa/70">Drag across to compare the same first screen, round two against round three.</p>
+                <p className="mt-3 text-center text-[14px] text-safaa/70">Drag across to compare the same first screen, round two against round three.</p>
               </div>
             </Reveal>
             <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -303,13 +269,10 @@ export default function Process() {
         </section>
 
         {/* System */}
-        <section id="system" className="scroll-mt-20 bg-white/45 py-20">
+        <section id="system" className="relative scroll-mt-20 py-24">
+          <Slope className="bg-safaa" />
           <div className={S}>
-            <Reveal>
-              <h2 className="mt-3 max-w-[900px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-                Night Danfo: a black board, one yellow light, and the line.
-              </h2>
-            </Reveal>
+            <Heading text="Night Danfo: a black board, one yellow light, and the line." />
             <div className="mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {[
                 ["Night", "#0A0A09", "The page.", "bg-night"],
@@ -346,8 +309,8 @@ export default function Process() {
               <Reveal delay={0.06}><Lazy minHeight={240}><NumberDemo /></Lazy></Reveal>
             </div>
             <Reveal>
-              <h3 className="mt-14 font-cabinet text-[26px] font-bold">The Line, one instrument per kind of question</h3>
-              <p className="mt-2 max-w-[700px] text-[15px] leading-relaxed text-qarar/80">
+              <h3 className="mt-16 text-center font-cabinet text-[26px] font-bold">The Line, one instrument per kind of question</h3>
+              <p className="mx-auto mt-2 max-w-[700px] text-center text-[15px] leading-relaxed text-qarar/80">
                 Every instrument says itself in words: the track names its Yes and No zones, the line is one yellow tick, the dot is tagged "Now", and a bracket measures what is left. A count gets numbered steps, an hourly market gets the live price against the 5 PM line, a match gets the score. (Round 3: the first version hatched the Yes zone and drew the line as a double stripe. It didn't read at a glance, so it got words.)
               </p>
             </Reveal>
@@ -369,11 +332,12 @@ export default function Process() {
         </section>
 
         {/* Motion */}
-        <section className="bg-qarar py-20 text-safaa">
-          <div className={`${S} grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]`}>
+        <section className="relative bg-qarar py-24 text-safaa">
+          <Slope className="bg-qarar" />
+          <Heading tone="dark" text="Settlement is a moment, so it gets one." className="px-5" />
+          <div className={`${S} mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]`}>
             <Reveal>
-              <h2 className="mt-3 font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">Settlement is a moment, so it gets one.</h2>
-              <ul className="mt-6 space-y-3 text-[16px] leading-relaxed text-safaa/85">
+              <ul className="space-y-3 text-[16px] leading-relaxed text-safaa/85">
                 <li><b className="text-safaa">Prices spin, never jump.</b> Every digit travels, so you feel how far a market moved.</li>
                 <li><b className="text-safaa">Your trade stamps.</b> “You called it” lands on the ticket with a short spring. Buying something should feel like a decision.</li>
                 <li><b className="text-safaa">The truth lands in order.</b> The source is read, then the verdict stamps on, then the losing crowd falls away, the winners spell the result, and only then does your payout roll in.</li>
@@ -389,12 +353,10 @@ export default function Process() {
         </section>
 
         {/* Results */}
-        <section className={`${S} py-20`}>
-          <Reveal>
-            <h2 className="mt-3 max-w-[820px] font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">
-              The same test, on both live sites.
-            </h2>
-          </Reveal>
+        <section className="relative py-24">
+          <Slope className="bg-safaa" />
+          <div className={S}>
+          <Heading text="The same test, on both live sites." />
           <Reveal>
             <div className="mt-8 overflow-x-auto rounded-3xl bg-white/50 ring-1 ring-qarar/10">
               <table className="w-full min-w-[640px] text-left text-[15px]">
@@ -427,17 +389,14 @@ export default function Process() {
               like-for-like race.
             </p>
           </Reveal>
+          </div>
         </section>
 
         {/* Decision log */}
-        <section id="decisions" className="scroll-mt-20 bg-white/45 py-20">
+        <section id="decisions" className="relative scroll-mt-20 bg-uns py-24">
+          <Slope className="bg-uns" />
           <div className={S}>
-            <Reveal>
-              <h2 className="mt-3 font-cabinet text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[50px]">The calls that shaped it.</h2>
-              <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-qarar/80">
-                Ten of my own calls, in order. Every decision is logged with its reason: mine, and the ones my agents made on my brief.
-              </p>
-            </Reveal>
+            <Heading tone="uns" text="The calls that shaped it." sub="Ten of my own calls, in order. Every decision is logged with its reason: mine, and the ones my agents made on my brief." />
             <DecisionLog decisions={decisions} keyCalls={keyCalls} />
             <Reveal>
               <div className="mt-12 grid gap-6 rounded-3xl bg-qarar p-6 text-safaa sm:p-8 md:grid-cols-2">
